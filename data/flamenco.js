@@ -170,15 +170,15 @@ window.ASIGNATURAS.push({
     ],
     tabla: [
       { pos: "Por arriba", nota: "Mi", uso: "Soleá (hoy), serrana y liviana, malagueñas, rondeña cantable, fandangos (copla en Do mayor)", f: ["fp:pagina:armonia", "fp:palo:soleares", "fp:palo:serrana"] },
-      { pos: "Por medio", nota: "La", uso: "Seguiriya, bulerías, tientos, tangos; fandangos (copla en Fa mayor)", f: ["fp:pagina:armonia", "fp:palo:tangos", "fp:palo:fandangos-de-huelva"] },
+      { pos: "Por medio (o por abajo)", nota: "La", uso: "Seguiriya, bulerías, tientos, tangos; fandangos (copla en Fa mayor)", f: ["fp:pagina:armonia", "fp:palo:tangos", "fp:palo:fandangos-de-huelva"] },
       { pos: "Dos por arriba (tono de taranta)", nota: "Fa♯", uso: "Tarantas, tarantos, mineras, cartageneras", f: ["fp:pagina:armonia"] },
       { pos: "Dos por medio (tono de granaína)", nota: "Si", uso: "Granaína", f: ["fp:pagina:armonia"] },
       { pos: "Cuatro por arriba (tono de minera)", nota: "Sol♯", uso: "Guitarra de concierto (minera)", f: ["fp:pagina:armonia"] },
       { pos: "Cuatro por medio (tono de rondeña)", nota: "Do♯", uso: "Rondeña de concierto, con scordatura (6.ª en Re, 3.ª en Fa♯)", f: ["fp:pagina:armonia", "fp:palo:rondenas", "ap2911"] }
     ],
     apuntes: [
-      ["Lista de los apuntes para el control: por arriba (Mi mayor); tocar por medio (La mayor); 3 por medio (Do mayor); por abajo (Re); 2 por arriba (Fa♯); 3 por arriba (Sol).", ["apctl"]],
-      ["Ojo: el glosario de Flamencópolis titula la entrada «Por medio (abajo)», es decir, trata «por abajo» como otro nombre de «por medio», mientras que en los apuntes «por abajo» aparece como Re. Conviene confirmarlo con el profesor.", ["apctl", "fp:pagina:terminologia"]]
+      ["Conceptos que pide el control: por arriba (Mi); por medio (La); 3 por medio (cejilla al 3 sobre la posición de La: suena Do); 2 por arriba (Fa♯, tono de taranta); 3 por arriba (cejilla al 3 sobre Mi: suena Sol).", ["apctl", "fp:pagina:terminologia", "fp:pagina:armonia"]],
+      ["Por abajo: Flamencópolis lo trata como otro nombre de «por medio» (posición de La), por estar en la parte central del diapasón. En los apuntes figuraba como Re; se sigue la web.", ["fp:pagina:terminologia", "apctl"]]
     ]
   },
   forma: {
@@ -203,6 +203,45 @@ window.ASIGNATURAS.push({
       txt: [["Compás binario (2/4 o 4/4). El primer tiempo se deja en silencio y las palmas marcan los tres siguientes.", ["ap1311", "fp:pagina:compas"]]] },
     fandango: { nombre: "Fandango de Huelva", tiempos: 6, empieza: 1, acentos: [1, 4], bpm: 150,
       txt: [["Compás ternario de 3/4. En Huelva se marca a tres aunque la frase se estructura en seis, como pregunta y respuesta; sin guitarra se acompaña con los nudillos (palilleo).", ["ap2911", "fp:palo:fandangos-de-huelva"]]] }
+  },
+
+
+  /* ---------- NOTACIÓN (transcrita de las partituras de Flamencópolis) ----------
+     Cada compás: { ts: "6/8", s: "fichas" }. Ficha: duración[:cuenta][>]; r = silencio; [ ] = notas unidas por barra.
+     Duraciones: 16 semicorchea, 8 corchea, 8. corchea con puntillo, 4 negra, 4. negra con puntillo, 2 blanca. */
+  notacion: {
+    solea: [
+      { tit: "Compás de soleá: 6/8 + 3/4", f: ["fp:pagina:compas"], nota: "Cuenta tradicional de Flamencópolis: el 12 se dice «dos» y el 11, «uno». Acentos (>) del reloj flamenco: 12, 3, 6, 8 y 10.",
+        bars: [{ ts: "6/8", s: "[8:(2)> 8:1 8:2] [8:3> 8:4 8:5]" }, { ts: "3/4", s: "[8:6> 8:7] [8:8> 8:9] [8:10> 8:(1)]" }] }
+    ],
+    alegrias: [
+      { tit: "Compás de alegrías (el mismo de la soleá, más ligero)", f: ["fp:pagina:compas", "fp:palo:alegrias"], nota: "Acentos en 12, 3, 6, 8 y 10.",
+        bars: [{ ts: "6/8", s: "[8:(2)> 8:1 8:2] [8:3> 8:4 8:5]" }, { ts: "3/4", s: "[8:6> 8:7] [8:8> 8:9] [8:10> 8:(1)]" }] }
+    ],
+    bulerias: [
+      { tit: "Palmas por bulerías de Jerez", f: ["fp:palo:bulerias"], nota: "Patrón que Flamencópolis propone para el aire jerezano, que se mide a seis.",
+        bars: [{ ts: "3/4", s: "r8 8 [8 8] [8 8]" }, { ts: "3/4", s: "r8 8 [8 8] [8 8]" }] },
+      { tit: "Palmas por bulerías de Cádiz", f: ["fp:palo:bulerias"], nota: "Patrón propuesto para las bulerías gaditanas, a tres y con aire bailable.",
+        bars: [{ ts: "3/4", s: "r8 8 8 r8 [8 8]" }, { ts: "3/4", s: "r8 8 8 r8 [8 8]" }] },
+      { tit: "Aire de Lebrija / bulerías por soleá", f: ["fp:palo:bulerias-por-solea", "fp:palo:bulerias"], nota: "Compás ternario «machacón», cercano al abandolao pero más sincopado; con él se acompañarían los antiguos jaleos.",
+        bars: [{ ts: "3/4", s: "[8 8] 4 r4" }, { ts: "3/4", s: "[8 8] 4 r4" }, { ts: "3/4", s: "[8 8] 4 r4" }, { ts: "3/4", s: "4 r2" }] }
+    ],
+    seguiriya: [
+      { tit: "Compás de seguiriya: 3/4 + 6/8", f: ["fp:pagina:compas"], nota: "La soleá invertida. Debajo, la cuenta en corcheas (2+2+3+3+2 desde el 1 de los apuntes: acentos en 1, 3, 5, 8 y 11).",
+        bars: [{ ts: "3/4", s: "4:1> 4:3> 4:5>" }, { ts: "6/8", s: "4.:8> 4.:11>" }] }
+    ],
+    tangos: [
+      { tit: "Palmas por tangos", f: ["fp:pagina:compas"], nota: "El primer tiempo queda en silencio y las palmas marcan los tres siguientes.",
+        bars: [{ ts: "2/4", s: "r8:1 8:2 [8:3 8:4]" }, { ts: "2/4", s: "r8:1 8:2 [8:3 8:4]" }] },
+      { tit: "Remate con la clave del son (3+3+2)", f: ["fp:pagina:compas", "ap1311"], nota: "Pista para reconocer los tangos; en los apuntes, la agrupación 3+3+2.",
+        bars: [{ ts: "4/4", s: "[8.:3 8.:3 8:2] r8 [8 8] r8" }] }
+    ],
+    fandango: [
+      { tit: "Palilleo del fandango de Huelva", f: ["fp:pagina:compas", "fp:palo:fandangos-de-huelva"], nota: "Un patrón de bolero y medio (el segundo cortado); se marca con los nudillos.",
+        bars: [{ ts: "3/4", s: "[8 16 16] [8 16 16] [8 8]" }, { ts: "3/4", s: "[8 16 16] 4 r4" }] },
+      { tit: "Patrón de bolero o compás abandolao", f: ["fp:pagina:compas", "ap2911"], nota: "Base de verdiales, rondeñas y fandangos de las provincias orientales.",
+        bars: [{ ts: "3/4", s: "[8 16 16] [8 16 16] [8 8]" }, { ts: "3/4", s: "[8 16 16] [8 16 16] [8 8]" }] }
+    ]
   },
 
   /* ---------- FAMILIAS Y PALOS ---------- */
@@ -243,9 +282,9 @@ window.ASIGNATURAS.push({
       sub: [
         { nombre: "Pregón", txt: [["Modo frigio o frigio mayorizado; cuarteta octosilábica.", ["ap2309"]], ["Cante silábico, sin métrica, inspirado en los vendedores callejeros; el más famoso, el de los caramelos de Macandé, va en tono mayor. Hay pregones dentro de cantiñas como los caracoles o el mirabrás.", ["fp:palo:pregones"]]],
           ej: [{ id: "lXi60bQ2BKc", t: "Miguel Poveda – El uvero", who: "Miguel Poveda", ap: true }, { id: "URWbsWiofS4", t: "Chano Lobato – Pregón de Macandé (a palo seco)", who: "Chano Lobato" }] },
-        { nombre: "Debla", txt: [["Modo frigio mayorizado; ámbito hasta la novena; cante de gran potencia, «macho», «valiente».", ["ap2309"]], ["El nombre vendría de la toná de Blas Barea («de Bla»). Se creía perdida hasta que la grabó Tomás Pavón en 1950; todos siguen su modelo. Flamencópolis la describe en modo menor con cadencia final frigia.", ["fp:palo:debla"]]],
+        { nombre: "Debla", txt: [["Se canta en modo menor con cadencia final al frigio andaluz, sin compás, como casi todas las tonás.", ["fp:palo:debla"]], ["Ámbito hasta la novena; cante de gran potencia, «macho», «valiente».", ["ap2309"]], ["El nombre vendría de la toná de Blas Barea («de Bla»). Se creía perdida hasta que la grabó Tomás Pavón en 1950; todos siguen su modelo.", ["fp:palo:debla"]]],
           ej: [{ id: "gZM31VP4Xvs", t: "Juan Valderrama por martinete y debla", who: "Juan Valderrama" }] },
-        { nombre: "Carcelera", txt: [["Normalmente en modo jónico; ámbito alto (8.ª y 9.ª, hasta 10.ª); temas de cárcel, calabozo, pena y muerte.", ["ap2309"]], ["Modalidad de martinete con temática y cadencia propias; Flamencópolis la sitúa en modo mayor y en estrofas octosilábicas de cuatro o cinco versos.", ["fp:palo:carcelera"]]],
+        { nombre: "Carcelera", txt: [["Modalidad de martinete con temática y cadencia propias; se canta libre y en modo mayor, sobre estrofas octosilábicas de cuatro o cinco versos.", ["fp:palo:carcelera"]], ["Ámbito alto (8.ª y 9.ª, hasta 10.ª); temas de cárcel, calabozo, pena y muerte.", ["ap2309"]]],
           ej: [{ id: "N3E4DISfsyQ", t: "Carcelera – Antonio Ranchal (1991)", who: "Antonio Ranchal", ap: true, nota: "En clase: «En el primer calabozo»." }] },
         { nombre: "Martinete", txt: [["Se acompaña con un martillo (sobre el yunque); modo frigio o jónico; ritmo parecido al de la seguiriya.", ["ap2309"]], ["Toná de las fraguas de Cádiz, Jerez y Triana; suele empezar con un «tran-tran» que imita el martillo. Se cantaba en los descansos, no mientras se trabajaba. Libre; en tono mayor con guiños al frigio.", ["fp:palo:martinetes"]]],
           ej: [{ id: "ZabPPGMtcMo", t: "Fosforito – Martinete (1969)", who: "Fosforito" }, { id: "vxClJJxlbVs", t: "Agujetas – Martinete (Flamenco, de Carlos Saura)", who: "Manuel Agujetas" }] },
@@ -407,8 +446,8 @@ window.ASIGNATURAS.push({
       ],
       posiciones: [["La seguiriya se acompaña por medio (La); la liviana y la serrana, por arriba (Mi).", ["fp:palo:livianas", "fp:palo:serrana"]]],
       estructura: [
-        ["Estrofa asonante, con el esquema de la seguidilla: 7a, 5b, 7c, 5b.", ["ap1411"]],
-        ["La copla de seguiriya tiene cuatro versos de 6-6-11-6 sílabas (el tercero, partido en 5+6); a veces solo tres. La tanda suele rematar con un cambio o con una cabal en modo mayor.", ["fp:palo:seguiriyas", "fp:pagina:terminologia"]]
+        ["La copla de seguiriya tiene cuatro versos de 6-6-11-6 sílabas, con rima asonante en los pares; el tercero, el «verso largo», se parte en 5+6. A veces solo tiene tres versos. La tanda suele rematar con un cambio o con una cabal en modo mayor.", ["fp:palo:seguiriyas", "fp:pagina:formas", "fp:pagina:terminologia"]],
+        ["No hay que confundirla con la seguidilla (7a-5b-7c-5b, como la que se anotó en clase): esa es la estrofa de la liviana y la serrana.", ["fp:palo:livianas", "fp:palo:serrana", "fp:ant:seguidillas-gitanas"]]
       ],
       compas: [
         ["Ciclo rítmico de 12 tiempos: 2+2+3+3+2.", ["ap1411"]],

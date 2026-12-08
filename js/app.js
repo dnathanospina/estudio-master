@@ -58,6 +58,63 @@ document.addEventListener("click", e => {
   b.replaceWith(f);
 });
 
+
+/* ---------- notación rítmica (SVG propio) ---------- */
+function parseBar(str, base) {
+  const out = []; let g = base || 0, inG = false;
+  str.replace(/\[/g, " [ ").replace(/\]/g, " ] ").trim().split(/\s+/).forEach(t => {
+    if (t === "[") { inG = true; g++; return; } if (t === "]") { inG = false; return; }
+    const m = t.match(/^(r?)(16|8\.|8|4\.|4|2)(?::([^>]*))?(>?)$/); if (!m) return;
+    const dur = { "16": 1, "8": 2, "8.": 3, "4": 4, "4.": 6, "2": 8 }[m[2]];
+    out.push({ r: !!m[1], d: dur, dot: m[2].endsWith("."), l: m[3] || "", a: !!m[4], g: inG ? g : 0 });
+  });
+  return out;
+}
+function notaSVG(bars) {
+  const Y = 64, TOP = 30, parts = [], ev = [];
+  let x = 10;
+  parts.push(`<rect x="${x}" y="${Y - 12}" width="3" height="24"/><rect x="${x + 6}" y="${Y - 12}" width="3" height="24"/>`); x += 22;
+  let lastTs = "";
+  bars.forEach((b, bi) => {
+    if (b.ts && b.ts !== lastTs) { const [n, d] = b.ts.split("/"); parts.push(`<text class="ts" x="${x + 8}" y="${Y - 4}" text-anchor="middle">${esc(n)}</text><text class="ts" x="${x + 8}" y="${Y + 18}" text-anchor="middle">${esc(d)}</text>`); x += 28; lastTs = b.ts; }
+    x += 8;
+    const notes = parseBar(b.s, (bi + 1) * 100);
+    notes.forEach(n => { n.x = x; ev.push(n); x += 14 + 9 * n.d; });
+    const fin = bi === bars.length - 1;
+    parts.push(fin ? `<rect x="${x}" y="${Y - 20}" width="1.5" height="40"/><rect x="${x + 5}" y="${Y - 20}" width="4.5" height="40"/>` : `<rect x="${x}" y="${Y - 20}" width="1.5" height="40"/>`);
+    x += fin ? 12 : 4;
+  });
+  ev.forEach((n, i) => {
+    const sx = n.x + 5.6;
+    if (n.r) {
+      if (n.d === 2) parts.push(`<circle cx="${n.x + 1}" cy="${Y - 7}" r="3.2"/><path d="M${n.x + 1} ${Y - 7}q4 3 7 -1l-6 17" fill="none" stroke="currentColor" stroke-width="1.8"/>`);
+      else if (n.d === 4) parts.push(`<path d="M${n.x - 2} ${Y - 17}l7 8l-5 6l6 7q-8 -3 -5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`);
+      else parts.push(`<rect x="${n.x - 3}" y="${Y - 7}" width="15" height="7"/>`);
+    } else {
+      parts.push(`<ellipse cx="${n.x}" cy="${Y}" rx="6.6" ry="4.7" transform="rotate(-20 ${n.x} ${Y})"/><rect x="${sx - 0.8}" y="${TOP}" width="1.6" height="${Y - TOP - 1}"/>`);
+      if (n.dot) parts.push(`<circle cx="${n.x + 13}" cy="${Y - 3}" r="2.3"/>`);
+      if (n.d < 4 && !n.g) parts.push(`<path d="M${sx - 0.8} ${TOP}c2 7 11 9 8 21c0 -9 -5 -11 -8 -13z"/>`);
+    }
+    if (n.a) parts.push(`<text class="acc" x="${n.r ? n.x + 3 : sx}" y="${TOP - 8}" text-anchor="middle">&gt;</text>`);
+    if (n.l) parts.push(`<text class="cnt" x="${n.x + 3}" y="${Y + 40}" text-anchor="middle">${esc(n.l)}</text>`);
+  });
+  const grupos = {};
+  ev.forEach((n, i) => { if (n.g && !n.r) (grupos[n.g] = grupos[n.g] || []).push(n); });
+  Object.values(grupos).forEach(gr => {
+    if (gr.length < 2) { const n = gr[0]; parts.push(`<path d="M${n.x + 4.8} ${TOP}c2 7 11 9 8 21c0 -9 -5 -11 -8 -13z"/>`); return; }
+    const a = gr[0].x + 5.6, b = gr[gr.length - 1].x + 5.6;
+    parts.push(`<rect x="${a - 0.8}" y="${TOP}" width="${b - a + 1.6}" height="5"/>`);
+    gr.forEach((n, i) => { if (n.d === 1) { const nx = gr[i + 1], pv = gr[i - 1];
+      if (nx && nx.d === 1) parts.push(`<rect x="${n.x + 4.8}" y="${TOP + 8}" width="${nx.x - n.x + 1.6}" height="4.5"/>`);
+      else if (!(pv && pv.d === 1)) parts.push(`<rect x="${(pv ? n.x - 4 : n.x + 4.8)}" y="${TOP + 8}" width="9" height="4.5"/>`); } });
+  });
+  return `<svg class="nota" viewBox="0 0 ${x + 6} 116" style="width:100%;max-width:${x + 6}px;min-width:${Math.min(x + 6, 420)}px;height:auto" role="img" aria-label="Notación rítmica"><line x1="6" x2="${x}" y1="${Y}" y2="${Y}" stroke="currentColor" stroke-width="1"/><g fill="currentColor">${parts.join("")}</g></svg>`;
+}
+function notacionHTML(k) {
+  const l = (A.notacion || {})[k]; if (!l) return "";
+  return l.map(n => `<figure class="ritmoFig"><figcaption><b>${esc(n.tit)}</b>${chips(n.f)}</figcaption><div class="scroll">${notaSVG(n.bars)}</div>${n.nota ? `<p class="sub">${esc(n.nota)}</p>` : ""}</figure>`).join("");
+}
+
 /* ---------- reloj de compás (SVG) ---------- */
 function relojSVG(r, id) {
   const n = r.tiempos, cx = 200, cy = 200, R = 150, items = [];
@@ -130,6 +187,7 @@ V.palo = id => {
   const cuerpo = k => {
     if (k === "ejemplos") return videos(p.ejemplos);
     let html = par(p[k]);
+    if (k === "compas" && p.ritmo) html += notacionHTML(p.ritmo);
     if (k === "compas" && r) html += `<div class="btns"><a class="b sec" href="${h("compas")}" data-ritmo="${esc(p.ritmo)}">Escuchar el compás de ${esc(r.nombre)} con palmas</a></div>`;
     return html || '<p class="sub">Sin datos en los apuntes ni en las fuentes consultadas.</p>';
   };
@@ -167,7 +225,7 @@ V.compas = () => {
   <label><span>Velocidad: <b id="bpmV">${r.bpm}</b> golpes por minuto</span><input type="range" id="bpm" min="40" max="280" value="${r.bpm}"></label>
   <div class="btns"><button class="b" id="play" type="button">▶ Tocar palmas</button><button class="b sec" id="stop" type="button">■ Parar</button></div>
   <div class="cuenta" id="cuentaC">${Array.from({ length: r.tiempos }, (_, i) => { const n = ((r.empieza - 1 + i) % r.tiempos) + 1; return `<span data-b="${n}" class="${r.acentos.includes(n) ? "ac" : ""} ${(r.silencio || []).includes(n) ? "sil" : ""}">${n}</span>`; }).join("")}</div>
-  <div>${par(r.txt)}</div><p class="sub">Golpe fuerte = palma sonora en los acentos; golpe suave = palma sorda. La velocidad es orientativa.</p></div></div>`;
+  <div>${par(r.txt)}</div>${notacionHTML(k)}<p class="sub">Golpe fuerte = palma sonora en los acentos; golpe suave = palma sorda. La velocidad es orientativa.</p></div></div>`;
 };
 V.control = () => A.control ? `<h1>El control</h1><div class="lect">${par(A.control.texto)}</div><div class="rej">${A.control.bloques.map(b => `<a class="ficha" href="${h(b.ir)}"><h3>${esc(b.t.split(":")[0])}</h3><p>${esc(b.t.includes(":") ? b.t.split(":").slice(1).join(":") : "")}</p></a>`).join("")}</div>
   <h2>Guion para responder por un palo</h2><ol class="pasos"><li>Origen</li><li>Familia y antecedentes</li><li>Compás</li><li>Armonía (modo y posición)</li><li>Estructura</li><li>Ejemplos (intérprete y obra)</li></ol>

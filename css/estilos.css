@@ -159,3 +159,13 @@ th{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.res{top:112px}}
 .aviso{border-left:4px solid var(--albero);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
 .biblio li{margin-bottom:8px}
+
+/* notación rítmica */
+.ritmoFig{margin:14px 0;padding:12px 14px;border:1px solid var(--linea);border-radius:12px;background:var(--bg)}
+.ritmoFig figcaption{margin-bottom:4px}
+.ritmoFig .scroll{overflow-x:auto}
+.nota{display:block;max-width:none;color:var(--ink)}
+.nota .ts{font:700 22px Literata,Georgia,serif}
+.nota .cnt{font:600 13px "Source Sans 3",sans-serif;fill:var(--mute)}
+.nota .acc{font:700 18px "Source Sans 3",sans-serif;fill:var(--vino)}
+.ritmoFig .sub{margin:4px 0 0;font-size:15px}
