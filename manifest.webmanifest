@@ -1,0 +1,16 @@
+{
+  "name": "Estudio Máster RCSMM",
+  "short_name": "Estudio Máster",
+  "description": "Apuntes interactivos del Máster en Interpretación e Investigación Performativa de Música Española.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7a1f2b",
+  "icons": [
+    { "src": "img/icono.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
