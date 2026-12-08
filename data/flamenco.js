@@ -174,7 +174,8 @@ window.ASIGNATURAS.push({
     ],
     tabla: [
       { pos: "Por arriba", nota: "Mi", uso: "Soleá (hoy), serrana y liviana, malagueñas, rondeña cantable, fandangos (copla en Do mayor)", f: ["fp:pagina:armonia", "fp:palo:soleares", "fp:palo:serrana"] },
-      { pos: "Por medio (o por abajo)", nota: "La", uso: "Seguiriya, bulerías, tientos, tangos; fandangos (copla en Fa mayor)", f: ["fp:pagina:armonia", "fp:palo:tangos", "fp:palo:fandangos-de-huelva"] },
+      { pos: "Por medio", nota: "La", uso: "Seguiriya, bulerías, tientos, tangos; fandangos (copla en Fa mayor)", f: ["fp:pagina:armonia", "fp:palo:tangos", "fp:palo:fandangos-de-huelva"] },
+      { pos: "Por abajo", nota: "Re", uso: "Tocar en Re mayor, según se dio en clase. Flamencópolis recoge un «tono de Re natural» de creación reciente", f: ["apctl", "apc", "fp:pagina:armonia"] },
       { pos: "Dos por arriba (tono de taranta)", nota: "Fa♯", uso: "Tarantas, tarantos, mineras, cartageneras", f: ["fp:pagina:armonia"] },
       { pos: "Dos por medio (tono de granaína)", nota: "Si", uso: "Granaína", f: ["fp:pagina:armonia"] },
       { pos: "Cuatro por arriba (tono de minera)", nota: "Sol♯", uso: "Guitarra de concierto (minera)", f: ["fp:pagina:armonia"] },
@@ -182,8 +183,8 @@ window.ASIGNATURAS.push({
     ],
     apuntes: [
       ["Conceptos que pide el control: por arriba (Mi); por medio (La); 3 por medio (cejilla al 3 sobre la posición de La: suena Do); 2 por arriba (Fa♯, tono de taranta); 3 por arriba (cejilla al 3 sobre Mi: suena Sol).", ["apctl", "fp:pagina:terminologia", "fp:pagina:armonia"]],
-      ["Por abajo: en clase se dio como «tocar en Re mayor» (lo recogen tus apuntes y los de un compañero). Para el control conviene responder así.", ["apctl", "apc"]],
-      ["Por abajo: Flamencópolis lo trata como otro nombre de «por medio» (posición de La), por estar en la parte central del diapasón. ", ["fp:pagina:terminologia"]]
+      ["Por abajo: tocar en Re mayor. Así se dio en clase y lo recogen tus apuntes y los de un compañero.", ["apctl", "apc"]],
+      ["Matiz de Flamencópolis: su glosario titula una entrada «Por medio (abajo)», como si fueran sinónimos, y en la página de Armonía menciona un tono de Re natural creado más recientemente.", ["fp:pagina:terminologia", "fp:pagina:armonia"]]
     ]
   },
   forma: {
@@ -292,7 +293,7 @@ window.ASIGNATURAS.push({
       sub: [
         { nombre: "Pregón", txt: [["Modo frigio o frigio mayorizado; cuarteta octosilábica.", ["ap2309"]], ["Cante silábico, sin métrica, inspirado en los vendedores callejeros; el más famoso, el de los caramelos de Macandé, va en tono mayor. Hay pregones dentro de cantiñas como los caracoles o el mirabrás.", ["fp:palo:pregones"]]],
           ej: [{ id: "lXi60bQ2BKc", t: "Miguel Poveda – El uvero", who: "Miguel Poveda", ap: true }, { id: "URWbsWiofS4", t: "Chano Lobato – Pregón de Macandé (a palo seco)", who: "Chano Lobato" }] },
-        { nombre: "Debla", txt: [["En clase: modo frigio.", ["apc"]], ["Flamencópolis: se canta en modo menor con cadencia final al frigio andaluz, sin compás, como casi todas las tonás.", ["fp:palo:debla"]], ["Ámbito hasta la novena; cante de gran potencia, «macho», «valiente».", ["ap2309"]], ["El nombre vendría de la toná de Blas Barea («de Bla»). Se creía perdida hasta que la grabó Tomás Pavón en 1950; todos siguen su modelo.", ["fp:palo:debla"]]],
+        { nombre: "Debla", txt: [["Modo frigio. Así se dio en clase y así lo dice también Flamencópolis en la página de las tonás.", ["apc", "fp:palo:tonas"]], ["Sin compás, como casi todas las tonás. Matiz: la página de la debla de Flamencópolis la describe en modo menor con cadencia final al frigio andaluz.", ["fp:palo:debla"]], ["Ámbito hasta la novena; cante de gran potencia, «macho», «valiente».", ["ap2309"]], ["El nombre vendría de la toná de Blas Barea («de Bla»). Se creía perdida hasta que la grabó Tomás Pavón en 1950; todos siguen su modelo.", ["fp:palo:debla"]]],
           ej: [{ id: "OdgQfg9HNF4", t: "Gabriel Moreno – «Murió Tomás» (debla de Tomás Pavón)", who: "Gabriel Moreno", ap: true, nota: "Magna Antología del Cante Flamenco; la debla va del 0:24 al 1:40." }, { id: "gZM31VP4Xvs", t: "Juan Valderrama por martinete y debla", who: "Juan Valderrama" }] },
         { nombre: "Carcelera", txt: [["Modalidad de martinete con temática y cadencia propias; se canta libre y en modo mayor, sobre estrofas octosilábicas de cuatro o cinco versos.", ["fp:palo:carcelera"]], ["Ámbito alto (8.ª y 9.ª, hasta 10.ª); temas de cárcel, calabozo, pena y muerte.", ["ap2309"]]],
           ej: [{ id: "N3E4DISfsyQ", t: "Carcelera – Antonio Ranchal (1991)", who: "Antonio Ranchal", ap: true, nota: "En clase: «En el primer calabozo»." }] },
@@ -500,8 +501,8 @@ window.ASIGNATURAS.push({
       ],
       posiciones: [["La seguiriya se acompaña por medio (La); la liviana y la serrana, por arriba (Mi).", ["fp:palo:livianas", "fp:palo:serrana"]]],
       estructura: [
-        ["La copla de seguiriya tiene cuatro versos de 6-6-11-6 sílabas, con rima asonante en los pares; el tercero, el «verso largo», se parte en 5+6. A veces solo tiene tres versos. La tanda suele rematar con un cambio o con una cabal en modo mayor.", ["fp:palo:seguiriyas", "fp:pagina:formas", "fp:pagina:terminologia"]],
-        ["En clase se dio la métrica 7a-5b-7c-5b, con rima asonante en los pares (también hexasílabos o heptasílabos); aparece igual en los dos apuntes. Es el esquema de la seguidilla, que Flamencópolis asigna a la liviana y la serrana.", ["ap1411", "apc", "fp:palo:livianas"]]
+        ["Métrica: versos de 7 y 5 sílabas (7a-5b-7c-5b), con rima asonante en los pares; también hexasílabos o heptasílabos. Así se dio en clase y lo recogen los dos apuntes.", ["ap1411", "apc"]],
+        ["Matiz de Flamencópolis: cita a Rodríguez Marín, para quien la copla de seguiriya tiene cuatro versos de 6-6-11-6 sílabas, con rima asonante en los pares; el tercero, el «verso largo», se parte en 5+6. A veces solo tiene tres versos; el esquema 7-5-7-5 lo asigna a la liviana y la serrana (copla de seguidilla con remate 5-7-5). La tanda suele rematar con un cambio o con una cabal en modo mayor.", ["fp:palo:seguiriyas", "fp:pagina:formas", "fp:pagina:terminologia"]]
       ],
       compas: [
         ["Ciclo rítmico de 12 tiempos: 2+2+3+3+2.", ["ap1411"]],
