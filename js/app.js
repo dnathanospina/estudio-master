@@ -239,9 +239,9 @@ V.fuentes = () => {
 };
 
 /* ---------- práctica ---------- */
-let modo = store.get("modoPractica", "test"), punt = { ok: 0, n: 0 };
+let modo = store.get("modoPractica", "test"), punt = { ok: 0, n: 0 }, pex = { ok: 0, n: 0, aud: 0 };
 V.practicar = () => `<h1>Ponerme a prueba</h1><div class="modos" role="group" aria-label="Tipo de práctica">
-  ${[["test", "Test de características"], ["tarjetas", "Tarjetas de repaso"], ["audicion", "Adivina el palo (audición)"]].map(([m, t]) => `<button type="button" data-modo="${m}" aria-pressed="${modo === m}">${t}</button>`).join("")}</div><div id="zona"></div>`;
+  ${[["test", "Test de características"], ["tarjetas", "Tarjetas de repaso"], ["audicion", "Adivina el palo (audición)"], ["examen", "Examen de prueba"]].map(([m, t]) => `<button type="button" data-modo="${m}" aria-pressed="${modo === m}">${t}</button>`).join("")}</div><div id="zona"></div>`;
 function preguntaTest() {
   const ps = unidades().filter(p => p.corto);
   const tipos = [];
@@ -254,9 +254,64 @@ function preguntaTest() {
   tipos.push(() => { const p = pick(ps); const pista = `${p.corto.compas} · ${p.corto.modo}`; return { q: `¿Qué palo es? ${pista}`, ok: p.nombre, ops: shuffle([p.nombre, ...shuffle(ps.filter(x => x !== p && `${x.corto.compas} · ${x.corto.modo}` !== pista).map(x => x.nombre)).slice(0, 3)]), ir: "palo-" + p.id }; });
   return pick(tipos)();
 }
+
+const normT = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ñ/g, "n").trim();
+function casa(resp, claves) {
+  const r = " " + normT(resp).replace(/[^a-z0-9/]+/g, " ") + " ";
+  if (r.trim().length === 0) return false;
+  return (claves || []).some(k => { k = normT(k); return k.length <= 3 ? r.includes(" " + k + " ") : r.includes(" " + k); });
+}
+const EXAM_CAMPOS = [
+  { k: "palo", t: "Palo", ph: "¿Qué palo suena?", sol: p => p.nombre },
+  { k: "familia", t: "Familia de palos", ph: "¿A qué familia pertenece?", sol: p => p.corto.familia },
+  { k: "compas", t: "Compás", ph: "Ej.: 12 tiempos, binario, libre…", sol: p => p.corto.compas },
+  { k: "modo", t: "Modo", ph: "Ej.: modo flamenco, mayor…", sol: p => p.corto.modo },
+  { k: "pos", t: "Posición de la guitarra", ph: "Ej.: por arriba, por medio…", sol: p => p.corto.pos }
+];
+function pintarExamen(z) {
+  if (SIN_EMBED) { z.innerHTML = '<div class="aviso"><p>El examen de prueba necesita reproducir YouTube dentro de la página, y esta vista no lo permite. Ábrelo desde GitHub Pages.</p></div>'; return; }
+  const noVale = v => /Faustino|Flamencópolis|Aprendiz|Larrocha|Berganza/i.test(v.who || "");
+  const ps = unidades().filter(p => p.claves && (p.ejemplos || []).some(v => !noVale(v)));
+  const p = pick(ps), v = pick(p.ejemplos.filter(v => !noVale(v)));
+  const total = EXAM_CAMPOS.length + 1;
+  z.innerHTML = `<div class="preg examen"><p class="marcador" id="mEx">${pex.aud ? `Llevas ${pex.ok} de ${pex.n} respuestas correctas en ${pex.aud} audiciones` : "Escucha la audición y rellena los campos, como en el control."}</p>
+    <div class="video oculta" style="max-width:560px"><div class="pant"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&controls=0&rel=0" allow="autoplay; encrypted-media" title="Audición"></iframe></div><div class="tapa" id="tapa">Sonando… (el título está tapado)<br><small>Si no suena, toca aquí para destapar el reproductor y darle al play</small></div></div>
+    <form id="fEx" autocomplete="off">
+    ${EXAM_CAMPOS.map(c => `<label class="campoEx" id="l-${c.k}"><span>${c.t}</span><input name="${c.k}" placeholder="${esc(c.ph)}"><output></output></label>`).join("")}
+    <label class="campoEx" id="l-origen"><span>¿Cómo surge? (origen)</span><textarea name="origen" rows="3" placeholder="Escribe lo que recuerdes de su origen"></textarea><output></output></label>
+    <div class="btns"><button class="b" type="submit">Corregir</button><button class="b sec" type="button" id="saltar">Otra audición</button></div></form>
+    <div id="resEx" hidden></div></div>`;
+  $("#tapa").onclick = () => $("#tapa").remove();
+  $("#saltar").onclick = () => pintarExamen(z);
+  $("#fEx").onsubmit = e => {
+    e.preventDefault();
+    const f = e.target; if (f.dataset.hecho) return; f.dataset.hecho = 1;
+    let ok = 0;
+    EXAM_CAMPOS.forEach(c => {
+      const bien = casa(f[c.k].value, p.claves[c.k]); if (bien) ok++;
+      const l = $("#l-" + c.k); l.classList.add(bien ? "ok" : "ko");
+      l.querySelector("output").textContent = (bien ? "✓ " : "✗ ") + "Respuesta de la ficha: " + c.sol(p);
+      f[c.k].readOnly = true;
+    });
+    const t = $("#tapa"); if (t) t.remove();
+    const lo = $("#l-origen"); f.origen.readOnly = true;
+    lo.querySelector("output").innerHTML = `Respuesta de la ficha: ${linea(p.origen.slice(0, 2))}<span class="autoev">¿Lo tenías bien? <button type="button" class="b sec" data-ev="1">Sí</button><button type="button" class="b sec" data-ev="0">No</button></span>`;
+    f.querySelector("[type=submit]").disabled = true;
+    const cerrar = extra => {
+      pex.ok += ok + extra; pex.n += total; pex.aud++;
+      $("#mEx").textContent = `Llevas ${pex.ok} de ${pex.n} respuestas correctas en ${pex.aud} ${pex.aud === 1 ? "audición" : "audiciones"}`;
+      lo.classList.add(extra ? "ok" : "ko");
+      $("#resEx").hidden = false;
+      $("#resEx").innerHTML = `<p class="q">${ok + extra} de ${total} en esta audición</p><p>Sonaba: <b>${esc(v.t)}</b>${v.who ? " (" + esc(v.who) + ")" : ""}.</p><div class="btns"><button class="b" type="button" id="sigEx">Siguiente audición</button><a class="b sec" href="${h("palo-" + p.id)}">Repasar la ficha de ${esc(p.nombre)}</a></div>`;
+      $("#sigEx").onclick = () => pintarExamen(z); $("#sigEx").focus();
+    };
+    lo.querySelectorAll("[data-ev]").forEach(b => b.onclick = () => { lo.querySelector(".autoev").remove(); cerrar(+b.dataset.ev); });
+  };
+}
 function pintarPractica() {
   const z = $("#zona"); if (!z) return;
   if (!unidades().length) { z.innerHTML = '<p class="sub">Todavía no hay contenido para practicar en esta asignatura.</p>'; return; }
+  if (modo === "examen") return pintarExamen(z);
   if (modo === "test") {
     const P = preguntaTest();
     z.innerHTML = `<div class="preg"><p class="marcador">Aciertos: ${punt.ok} de ${punt.n}</p><p class="q">${esc(P.q)}</p><div class="ops">${P.ops.map(o => `<button type="button">${esc(o)}</button>`).join("")}</div><div class="btns" id="trasResp" hidden><button class="b" id="sig" type="button">Siguiente pregunta</button><a class="b sec" href="${h(P.ir)}">Repasar en la ficha</a></div></div>`;

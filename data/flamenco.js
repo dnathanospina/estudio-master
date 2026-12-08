@@ -252,6 +252,7 @@ window.ASIGNATURAS.push({
     /* ======================= TONÁS ======================= */
     {
       id: "tonas", nombre: "Tonás", familia: "Tonás (cantes a palo seco)", examen: false,
+      claves: { palo: ["tona", "tonas"], familia: ["tona"], compas: ["libre", "palo seco", "sin compas"], modo: ["mayor", "menor", "frigio"], pos: ["sin guitarra", "ninguna", "palo seco", "no tiene", "no lleva"] },
       corto: { modo: "Mayor, menor o frigio (entre ambos)", compas: "Libre (a palo seco)", pos: "Sin guitarra", familia: "Tonás" },
       resumen: [["El palo más antiguo; se canta a palo seco, sin guitarra.", ["ap2309"]]],
       origen: [
@@ -299,6 +300,7 @@ window.ASIGNATURAS.push({
     /* ======================= SOLEÁ ======================= */
     {
       id: "solea", nombre: "Soleá", familia: "Soleares", examen: true,
+      claves: { palo: ["solea", "soleares"], familia: ["solea", "soleares"], compas: ["12", "amalgama", "6/8"], modo: ["flamenco", "frigio"], pos: ["arriba", "mi"] },
       corto: { modo: "Modo flamenco (frigio mayorizado)", compas: "12 tiempos (3+3+2+2+2)", pos: "Por arriba (Mi)", familia: "Soleares" },
       resumen: [["Soledad, en plural soleares. Uno de los palos más importantes y, con la seguiriya, de los más identificativos.", ["ap0210"]]],
       origen: [
@@ -347,6 +349,7 @@ window.ASIGNATURAS.push({
     /* ======================= BULERÍAS ======================= */
     {
       id: "bulerias", nombre: "Bulerías", familia: "Soleares (derivado festero)", examen: true,
+      claves: { palo: ["buleria"], familia: ["solea", "soleares"], compas: ["12", "amalgama", "6/8", "3/4"], modo: ["flamenco", "frigio"], pos: ["medio", "la"] },
       corto: { modo: "Modo flamenco (también mayor)", compas: "12 tiempos, ritmo de soleá rápido", pos: "Por medio (La)", familia: "Soleares" },
       resumen: [["Ritmo de la soleá, tiempo rápido y modo flamenco. Origen: Jerez.", ["ap1610"]]],
       origen: [
@@ -386,6 +389,7 @@ window.ASIGNATURAS.push({
     /* ======================= TANGOS ======================= */
     {
       id: "tangos", nombre: "Tangos", familia: "Tangos", examen: true,
+      claves: { palo: ["tango"], familia: ["tango"], compas: ["binario", "2/4", "4/4"], modo: ["flamenco", "frigio"], pos: ["medio", "la"] },
       corto: { modo: "Modo flamenco (algunos mayor/menor)", compas: "Binario 2/4 – 4/4", pos: "Por medio (La)", familia: "Tangos" },
       resumen: [["Posiblemente llegado de África y el Caribe a través de la esclavitud; se convirtió en un ritmo muy popular y hoy es de los más importantes.", ["ap1311"]]],
       origen: [
@@ -434,6 +438,7 @@ window.ASIGNATURAS.push({
     /* ======================= SEGUIRIYA ======================= */
     {
       id: "seguiriya", nombre: "Seguiriya", familia: "Seguiriyas", examen: false,
+      claves: { palo: ["seguiriya", "siguiriya", "seguirilla"], familia: ["seguiriya", "siguiriya"], compas: ["12", "3/4", "amalgama"], modo: ["flamenco", "frigio"], pos: ["medio", "la"] },
       corto: { modo: "Modo flamenco (cabales en mayor)", compas: "12 tiempos (2+2+3+3+2)", pos: "Por medio (La)", familia: "Seguiriyas" },
       resumen: [["En el siglo XIX recibía el nombre de playeras o seguidillas gitanas. Antecedente: la endecha.", ["ap1411"]]],
       origen: [
@@ -475,6 +480,7 @@ window.ASIGNATURAS.push({
     /* ======================= ALEGRÍAS ======================= */
     {
       id: "alegrias", nombre: "Alegrías", familia: "Cantiñas", examen: true,
+      claves: { palo: ["alegria", "cantina"], familia: ["cantina"], compas: ["12", "amalgama", "solea"], modo: ["mayor"], pos: ["mi mayor", "la mayor", "arriba", "medio"] },
       corto: { modo: "Mayor", compas: "12 tiempos, como la soleá (algo más rápido)", pos: "Mi mayor o La mayor (p. ej. al 3 por medio = Do)", familia: "Cantiñas" },
       resumen: [["Cantes de la provincia de Cádiz, de la familia de las cantiñas. Se puede decir que son una jota dentro de una soleá.", ["ap2011"]]],
       origen: [
@@ -526,6 +532,7 @@ window.ASIGNATURAS.push({
     /* ======================= FANDANGOS ======================= */
     {
       id: "fandangos", nombre: "Fandangos", familia: "Fandangos", examen: false,
+      claves: { palo: ["fandango", "malaguena", "rondena"], familia: ["fandango"], compas: ["3/4", "ternario", "libre", "abandolao"], modo: ["bimodal", "mayor"], pos: ["arriba", "medio"] },
       corto: { modo: "Bimodal (guitarra en modo flamenco, copla en mayor)", compas: "3/4 (Huelva, abandolao) o libre", pos: "Por arriba (copla en Do) o por medio (copla en Fa)", familia: "Fandangos" },
       resumen: [["«Fandango antiguo, cantable». El sufijo «-ango» apunta a un origen africano a través del Caribe; significa fiesta, como rumba.", ["ap2911"]]],
       origen: [

@@ -169,3 +169,14 @@ th{font-size:14px;color:var(--mute)}
 .nota .cnt{font:600 13px "Source Sans 3",sans-serif;fill:var(--mute)}
 .nota .acc{font:700 18px "Source Sans 3",sans-serif;fill:var(--vino)}
 .ritmoFig .sub{margin:4px 0 0;font-size:15px}
+
+/* examen de prueba */
+.examen form{display:grid;gap:12px;margin-top:16px}
+.campoEx{display:grid;gap:4px;font-weight:600}
+.campoEx input,.campoEx textarea{font:inherit;font-weight:400;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--linea);background:var(--bg);color:var(--ink)}
+.campoEx output{font-weight:400;font-size:15px;color:var(--mute)}
+.campoEx.ok input,.campoEx.ok textarea{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.campoEx.ko input,.campoEx.ko textarea{border-color:var(--mal);background:color-mix(in srgb,var(--mal) 8%,var(--bg))}
+.campoEx.ok output{color:var(--ok)}.campoEx.ko output{color:var(--mal)}
+.autoev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;color:var(--ink);font-weight:600}
+#resEx{margin-top:16px;border-top:1px solid var(--linea);padding-top:12px}
