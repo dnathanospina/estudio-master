@@ -26,6 +26,7 @@ window.ASIGNATURAS.push({
     ap1411: { tipo: "apuntes", txt: "Apuntes de clase, 14/11/2026 (seguiriya)." },
     ap2011: { tipo: "apuntes", txt: "Apuntes de clase, 20/11/2026 (alegrías)." },
     ap2911: { tipo: "apuntes", txt: "Apuntes de clase, 29/11/2026 (fandango)." },
+    apc: { tipo: "apuntes", corto: "Apuntes compañero", txt: "Apuntes de clase de un compañero, «Flamenco en la música clásica — Apuntes» (sesiones del 18/09 al 20/11/2026), documento compartido el 8/12/2026." },
     apctl:  { tipo: "apuntes", txt: "Apuntes de clase: indicaciones del profesor para el control." },
     lf21: { tipo: "biblio", corto: "Fernández Marín 2021", txt: "FERNÁNDEZ MARÍN, Lola. La terminología musical del flamenco: el sistema modal y los modos en la música flamenca. Revista de Flamencología. Jerez de la Frontera: Cátedra de Flamencología, n.º 30, pp. 9-38. [Año 2021 según los apuntes de clase.]", url: "https://ia903103.us.archive.org/25/items/revista_de_flamencologia-30/RDF_30-05-LA_TERMINOLOGIA_MUSICAL_DEL_FLAMENCO-LOLA_FERNANDEZ_MARIN.pdf" },
     lf15: { tipo: "biblio", corto: "Fernández Marín 2015", txt: "FERNÁNDEZ MARÍN, María Dolores. Estructuras de la música popular andaluza, preflamenca y flamenca en «Iberia» de Isaac Albéniz [tesis doctoral]. Directora: Victoria Eli Rodríguez. Madrid: Universidad Complutense de Madrid, 2015 (defensa 14/12/2015; depósito 2017).", url: "https://hdl.handle.net/20.500.14352/21985" },
@@ -121,8 +122,11 @@ window.ASIGNATURAS.push({
     ["Albéniz tiene en Iberia un número titulado «El Polo» que no es flamenco como tal, sino preflamenco. Para profundizar: la tesis doctoral de Lola Fernández sobre lo preflamenco en Iberia.", ["ap1610", "lf15"]]
   ],
   clasicaEjemplos: [
-    { id: "Wi8TNFuw6sg", t: "Albéniz: Iberia, «El Polo»", who: "Alicia de Larrocha", ap: true, nota: "Polo preflamenco en el piano (cuaderno III)." },
+    { id: "Wi8TNFuw6sg", t: "Albéniz: Iberia, «El Polo»", who: "Alicia de Larrocha", ap: true, clasica: true, nota: "Polo preflamenco en el piano (cuaderno III)." },
     { id: "dS6ZNQ2k8ng", t: "Granados: Goyescas, «El fandango de candil»", who: "Alicia de Larrocha", ap: true, nota: "Audición propuesta en clase para el fandango." },
+    { id: "43KTuuz40ZE", t: "Albéniz: «Rumores de la Caleta» (malagueña)", who: "Alfred Cortot (1930)", ap: true },
+    { id: "F2ksNyyuViQ", t: "Lecuona: Malagueña (suite Andalucía)", who: "Ernesto Lecuona (1954)", ap: true },
+    { id: "qGy1JEXi0Ss", t: "Sarasate: Playera, op. 23 n.º 1", who: "Josef Hassid y Gerald Moore (1940)", ap: true, nota: "Citada en clase al hablar del origen de la seguiriya (playeras)." },
     { id: "DRxNbAc0Cyk", t: "Falla: «Polo» (Siete canciones populares españolas)", who: "Teresa Berganza", nota: "Enlazado por Flamencópolis en la página del polo como antecedente." },
     { id: "co--I0CFqsw", t: "Scarlatti y la caña flamenca", who: "Flamencópolis", nota: "Explicación de Faustino Núñez." },
     { id: "bKqES5zhaSA", t: "Hemiolia en Mozart (KV 332)", who: "Flamencópolis", nota: "Para distinguir hemiolia de amalgama." }
@@ -178,7 +182,8 @@ window.ASIGNATURAS.push({
     ],
     apuntes: [
       ["Conceptos que pide el control: por arriba (Mi); por medio (La); 3 por medio (cejilla al 3 sobre la posición de La: suena Do); 2 por arriba (Fa♯, tono de taranta); 3 por arriba (cejilla al 3 sobre Mi: suena Sol).", ["apctl", "fp:pagina:terminologia", "fp:pagina:armonia"]],
-      ["Por abajo: Flamencópolis lo trata como otro nombre de «por medio» (posición de La), por estar en la parte central del diapasón. En los apuntes figuraba como Re; se sigue la web.", ["fp:pagina:terminologia", "apctl"]]
+      ["Por abajo: en clase se dio como «tocar en Re mayor» (lo recogen tus apuntes y los de un compañero). Para el control conviene responder así.", ["apctl", "apc"]],
+      ["Por abajo: Flamencópolis lo trata como otro nombre de «por medio» (posición de La), por estar en la parte central del diapasón. ", ["fp:pagina:terminologia"]]
     ]
   },
   forma: {
@@ -201,6 +206,8 @@ window.ASIGNATURAS.push({
       txt: [["Ciclo de 12 tiempos en grupos 2+2+3+3+2.", ["ap1411"]], ["Es la soleá invertida: primero el 3/4 y después el 6/8.", ["fp:pagina:compas", "fp:palo:seguiriyas"]]] },
     tangos: { nombre: "Tangos", tiempos: 4, empieza: 1, acentos: [2, 3, 4], silencio: [1], bpm: 110,
       txt: [["Compás binario (2/4 o 4/4). El primer tiempo se deja en silencio y las palmas marcan los tres siguientes.", ["ap1311", "fp:pagina:compas"]]] },
+    rumba: { nombre: "Rumba", tiempos: 4, empieza: 1, acentos: [2, 4], bpm: 150,
+      txt: [["Binario: los graves marcan el 1 y el 3 (célula de habanera) y las palmas acentúan el 2 y el 4.", ["fp:palo:rumbas"]]] },
     fandango: { nombre: "Fandango de Huelva", tiempos: 6, empieza: 1, acentos: [1, 4], bpm: 150,
       txt: [["Compás ternario de 3/4. En Huelva se marca a tres aunque la frase se estructura en seis, como pregunta y respuesta; sin guitarra se acompaña con los nudillos (palilleo).", ["ap2911", "fp:palo:fandangos-de-huelva"]]] }
   },
@@ -276,6 +283,8 @@ window.ASIGNATURAS.push({
         ["Se cantan en mayor, en menor o en frigio, siempre a medio camino entre el frigio y el mayor/menor: el martinete tiende al mayor y la debla al frigio.", ["fp:palo:tonas"]]
       ],
       ejemplos: [
+        { id: "Kj5RjxfdbCk", t: "Rafael Romero – Tonás (toná chica)", who: "Rafael Romero «El Gallina»", ap: true, nota: "Audición de clase: toná chica, «No te rebeles serrana»." },
+        { id: "9l_juUIaHSc", t: "Enrique Morente – No te rebeles serrana", who: "Enrique Morente", ap: true, nota: "Audición de clase: toná grande. Flamencópolis llama a esta letra «toná de la serrana rebelde» o toná chica." },
         { id: "zSdzHYoeifY", t: "José Menese – Tonás", who: "José Menese" },
         { id: "X7vpU5zLl-A", t: "Rito y geografía del cante: Las tonás", who: "RTVE (documental)" },
         { id: "Ut2BGve_T08", t: "Antonio Reyes por tonás", who: "Antonio Reyes" }
@@ -283,14 +292,14 @@ window.ASIGNATURAS.push({
       sub: [
         { nombre: "Pregón", txt: [["Modo frigio o frigio mayorizado; cuarteta octosilábica.", ["ap2309"]], ["Cante silábico, sin métrica, inspirado en los vendedores callejeros; el más famoso, el de los caramelos de Macandé, va en tono mayor. Hay pregones dentro de cantiñas como los caracoles o el mirabrás.", ["fp:palo:pregones"]]],
           ej: [{ id: "lXi60bQ2BKc", t: "Miguel Poveda – El uvero", who: "Miguel Poveda", ap: true }, { id: "URWbsWiofS4", t: "Chano Lobato – Pregón de Macandé (a palo seco)", who: "Chano Lobato" }] },
-        { nombre: "Debla", txt: [["Se canta en modo menor con cadencia final al frigio andaluz, sin compás, como casi todas las tonás.", ["fp:palo:debla"]], ["Ámbito hasta la novena; cante de gran potencia, «macho», «valiente».", ["ap2309"]], ["El nombre vendría de la toná de Blas Barea («de Bla»). Se creía perdida hasta que la grabó Tomás Pavón en 1950; todos siguen su modelo.", ["fp:palo:debla"]]],
-          ej: [{ id: "gZM31VP4Xvs", t: "Juan Valderrama por martinete y debla", who: "Juan Valderrama" }] },
+        { nombre: "Debla", txt: [["En clase: modo frigio.", ["apc"]], ["Flamencópolis: se canta en modo menor con cadencia final al frigio andaluz, sin compás, como casi todas las tonás.", ["fp:palo:debla"]], ["Ámbito hasta la novena; cante de gran potencia, «macho», «valiente».", ["ap2309"]], ["El nombre vendría de la toná de Blas Barea («de Bla»). Se creía perdida hasta que la grabó Tomás Pavón en 1950; todos siguen su modelo.", ["fp:palo:debla"]]],
+          ej: [{ id: "OdgQfg9HNF4", t: "Gabriel Moreno – «Murió Tomás» (debla de Tomás Pavón)", who: "Gabriel Moreno", ap: true, nota: "Magna Antología del Cante Flamenco; la debla va del 0:24 al 1:40." }, { id: "gZM31VP4Xvs", t: "Juan Valderrama por martinete y debla", who: "Juan Valderrama" }] },
         { nombre: "Carcelera", txt: [["Modalidad de martinete con temática y cadencia propias; se canta libre y en modo mayor, sobre estrofas octosilábicas de cuatro o cinco versos.", ["fp:palo:carcelera"]], ["Ámbito alto (8.ª y 9.ª, hasta 10.ª); temas de cárcel, calabozo, pena y muerte.", ["ap2309"]]],
           ej: [{ id: "N3E4DISfsyQ", t: "Carcelera – Antonio Ranchal (1991)", who: "Antonio Ranchal", ap: true, nota: "En clase: «En el primer calabozo»." }] },
         { nombre: "Martinete", txt: [["Se acompaña con un martillo (sobre el yunque); modo frigio o jónico; ritmo parecido al de la seguiriya.", ["ap2309"]], ["Toná de las fraguas de Cádiz, Jerez y Triana; suele empezar con un «tran-tran» que imita el martillo. Se cantaba en los descansos, no mientras se trabajaba. Libre; en tono mayor con guiños al frigio.", ["fp:palo:martinetes"]]],
-          ej: [{ id: "ZabPPGMtcMo", t: "Fosforito – Martinete (1969)", who: "Fosforito" }, { id: "vxClJJxlbVs", t: "Agujetas – Martinete (Flamenco, de Carlos Saura)", who: "Manuel Agujetas" }] },
+          ej: [{ id: "a03NxSIpdR8", t: "El Borrico – «A mí me llaman el loco» (martinete de Jerez)", who: "El Borrico de Jerez", ap: true, nota: "Audición de clase (martinete de Jerez). La otra, de Manuel Valencia («Por qué le pegas tú a mi pare»), no se ha localizado en YouTube." }, { id: "ZabPPGMtcMo", t: "Fosforito – Martinete (1969)", who: "Fosforito" }, { id: "vxClJJxlbVs", t: "Agujetas – Martinete (Flamenco, de Carlos Saura)", who: "Manuel Agujetas" }] },
         { nombre: "Saeta", txt: [["«Flecha». Se canta desde un balcón hacia una imagen (Virgen, santo) con acompañamiento de tambores; modo frigio; carácter valiente.", ["ap2309"]], ["Documentada en Sevilla desde 1862 como saeta antigua; la flamenca se canta por martinete, por carcelera o por seguiriya, y su creación se atribuye a Enrique el Mellizo o a Manuel Centeno.", ["fp:palo:saeta"]]],
-          ej: [{ id: "cH-DX93Bv_U", t: "Saeta – Manuel Mairena (1993)", who: "Manuel Mairena", ap: true, nota: "En clase se citó una saeta de Manuel Mairena." }, { id: "LIAh5cyvw6c", t: "Camarón – La saeta", who: "Camarón de la Isla" }] },
+          ej: [{ id: "2v5zZXwBrrw", t: "Manuel Mairena – Saeta (Exaltación de la Saeta, 1996)", who: "Manuel Mairena", ap: true, nota: "En clase se escuchó «Contemplemos el Gran Poder» de Manuel Mairena; esa grabación no se ha localizado, estas son otras saetas suyas." }, { id: "cH-DX93Bv_U", t: "Saeta – Manuel Mairena (1993)", who: "Manuel Mairena", ap: true, nota: "En clase se citó una saeta de Manuel Mairena." }, { id: "LIAh5cyvw6c", t: "Camarón – La saeta", who: "Camarón de la Isla" }] },
         { nombre: "Nana", txt: [["Se incorpora poco a poco al flamenco, elaborando el cante a palo seco.", ["ap2309"]], ["Entró en el repertorio con la Antología de Hispavox (1954), con Bernardo el de los Lobitos y Perico el del Lunar.", ["fp:palo:nanas"]]],
           ej: [{ id: "qtygzAfkMK4", t: "Nana – José Menese (1996)", who: "José Menese" }] }
       ],
@@ -299,6 +308,7 @@ window.ASIGNATURAS.push({
 
     /* ======================= SOLEÁ ======================= */
     {
+      practica: true,
       id: "solea", nombre: "Soleá", familia: "Soleares", examen: true,
       claves: { palo: ["solea", "soleares"], familia: ["solea", "soleares"], compas: ["12", "amalgama", "6/8"], modo: ["flamenco", "frigio"], pos: ["arriba", "mi"] },
       corto: { modo: "Modo flamenco (frigio mayorizado)", compas: "12 tiempos (3+3+2+2+2)", pos: "Por arriba (Mi)", familia: "Soleares" },
@@ -329,6 +339,7 @@ window.ASIGNATURAS.push({
         ["Predomina el modo flamenco, con incursiones al mayor e incluso al menor.", ["fp:palo:soleares"]]
       ],
       ejemplos: [
+        { id: "lWcsYNdfHf0", t: "Gabriel Moreno – «No encuentro otro remedio» (soleares de Tomás Pavón)", who: "Gabriel Moreno", ap: true, nota: "Audición de clase (Magna Antología del Cante Flamenco)." },
         { id: "OlsjySXhapE", t: "Reloj flamenco: soleá", who: "Faustino Núñez", nota: "Para practicar el compás." },
         { id: "SkHG1JFCZzg", t: "El Pele – Soleá pa mis nietos", who: "El Pele", nota: "Flamencópolis la usa para el esquema formal." },
         { id: "wqmmesZcWWY", t: "Manolo Caracol y Melchor de Marchena – Soleá", who: "Caracol / Melchor de Marchena" },
@@ -337,7 +348,7 @@ window.ASIGNATURAS.push({
       ],
       sub: [
         { nombre: "Caña", txt: [["Se caracteriza por los ayeos: seis, a modo de estribillo.", ["ap1610"]], ["De los primeros cantes inequívocamente flamencos que recogen las crónicas (caña con «ayes» ya en 1812). Chacón le dio su forma actual. Va sobre el compás de soleá y en modo flamenco, apoyándose tanto en el IV grado (La menor) que parece menor, aunque reposa en Mi mayor.", ["fp:palo:cana"]]],
-          ej: [{ id: "tXUz671-wLQ", t: "Caña – Enrique Morente (1994)", who: "Enrique Morente" }, { id: "PxYBZiywKTE", t: "Baile por caña – Manuela Vargas", who: "Manuela Vargas" }] },
+          ej: [{ id: "tXUz671-wLQ", t: "Caña – «A mí me pueden mandar», Enrique Morente (1994)", who: "Enrique Morente", ap: true }, { id: "PxYBZiywKTE", t: "Baile por caña – Manuela Vargas", who: "Manuela Vargas" }] },
         { nombre: "Polo", txt: [["Se caracteriza por los ayeos: cinco, a modo de estribillo.", ["ap1610"]], ["Género antiguo de tonadilla (XVIII) que fijó Manuel García («Yo que soy contrabandista»). El polo flamenco se documenta en Cádiz en 1824 (polo de Tobalo). Compás de soleá y letras de soleá grande.", ["fp:palo:polos", "fp:ant:polos"]]],
           ej: [{ id: "_X1cU1npj9Q", t: "José Menese – Polo", who: "José Menese" }, { id: "u4QJPEYcef0", t: "Caña y polo – Enrique Morente (1990)", who: "Enrique Morente" }, { id: "Wi8TNFuw6sg", t: "Albéniz: Iberia, «El Polo»", who: "Alicia de Larrocha", ap: true, nota: "Preflamenco, según la clase." }] },
         { nombre: "Soleá por bulerías (bulerías por soleá)", txt: [["Más que una soleá rápida es una bulería «para escuchar», a un tiempo cercano al de la soleá. Jerez es su centro; a menudo se añade medio compás para cuadrar el cante. Modo flamenco con un paso fugaz al mayor.", ["fp:palo:bulerias-por-solea"]], ["En clase: su ritmo es el mismo que el de la soleá.", ["ap1610"]]],
@@ -376,6 +387,7 @@ window.ASIGNATURAS.push({
         ["Lo más característico es el modo flamenco; en Cádiz abundan las de modo mayor, y si se mete por bulerías una canción en menor, se queda en menor.", ["fp:palo:bulerias"]]
       ],
       ejemplos: [
+        { id: "x8-fweuMRws", t: "Paco de Lucía – Soniquete (bulerías), en directo 1990", who: "Paco de Lucía", ap: true, nota: "Audición de clase: con esta bulería se generaliza acentuar el 7 y el 8." },
         { id: "K0gw3sLpnt4", t: "Camarón – Turronero (Paco Cepero y Paco de Lucía)", who: "Camarón de la Isla", ap: true, nota: "Ejemplo citado en clase." },
         { id: "16i4OXJTPW8", t: "Paco de Lucía – Bulería", who: "Paco de Lucía" },
         { id: "mXxv8Gd6vjM", t: "Perla de Cádiz – Bulerías", who: "La Perla de Cádiz" },
@@ -388,6 +400,7 @@ window.ASIGNATURAS.push({
 
     /* ======================= TANGOS ======================= */
     {
+      practica: true,
       id: "tangos", nombre: "Tangos", familia: "Tangos", examen: true,
       claves: { palo: ["tango"], familia: ["tango"], compas: ["binario", "2/4", "4/4"], modo: ["flamenco", "frigio"], pos: ["medio", "la"] },
       corto: { modo: "Modo flamenco (algunos mayor/menor)", compas: "Binario 2/4 – 4/4", pos: "Por medio (La)", familia: "Tangos" },
@@ -413,6 +426,8 @@ window.ASIGNATURAS.push({
       ritmo: "tangos",
       modo: [["La mayoría en modo flamenco; algunas variantes de Triana o Granada pasan por el mayor o el menor.", ["fp:palo:tangos"]]],
       ejemplos: [
+        { id: "x_W6Up8Ogbg", t: "Tangos de la Repompa de Málaga", who: "La Repompa de Málaga", ap: true, nota: "Audición de clase: tangos de Málaga." },
+        { id: "mKMOFeAcfHQ", t: "Antonio el Chaqueta – Cositas que nadie sabe (tangos)", who: "Antonio el Chaqueta", ap: true, nota: "Audición de clase: tangos de Málaga." },
         { id: "ibzjUKyTVYU", t: "Compás de tango, historia de un patrón rítmico", who: "Faustino Núñez", nota: "Explicación del origen del patrón." },
         { id: "RldFPCQGOwk", t: "Camarón – Rosa María (tangos)", who: "Camarón de la Isla" },
         { id: "vT8OBl_E08Q", t: "Camarón y Tomatito por tangos", who: "Camarón / Tomatito" },
@@ -424,7 +439,7 @@ window.ASIGNATURAS.push({
         { nombre: "Tientos", txt: [["Tango gaditano ralentizado y metido en el modo flamenco, por medio, probablemente por Enrique el Mellizo hacia los años ochenta del XIX. El nombre viene de la letra «Me tiraste muchos tientos».", ["fp:palo:tientos"]]],
           ej: [{ id: "Ez3UeB45U9c", t: "La Perla de Cádiz – Tientos", who: "La Perla de Cádiz" }, { id: "QAQKzW5UI3g", t: "Carmen Linares por tientos", who: "Carmen Linares" }] },
         { nombre: "Tanguillos (tango de Cádiz)", txt: [["Lo que llegó a España: el tango de Cádiz, en 6/8.", ["ap1311"]], ["Tango de los coros de carnaval (Las Viejas Ricas, finales del XIX); se empezó a llamar tanguillo hacia 1944. Su ritmo superpone 6/8, 3/4 y 2/4. Modo mayor, menor o flamenco.", ["fp:palo:tanguillos"]]],
-          ej: [{ id: "LMdW3TgpOlM", t: "Pepa Montes y Chano Lobato – Tanguillos", who: "Chano Lobato" }, { id: "MHrlle86DFs", t: "Reloj flamenco: tanguillo", who: "Faustino Núñez" }] },
+          ej: [{ id: "kTymgdfYGws", t: "Los duros antiguos (tanguillos de Cádiz)", who: "Rafael Ortega", ap: true }, { id: "irWxjq8Yqww", t: "«Los duros antiguos» por Beni de Cádiz", who: "Beni de Cádiz", ap: true }, { id: "LMdW3TgpOlM", t: "Pepa Montes y Chano Lobato – Tanguillos", who: "Chano Lobato" }, { id: "MHrlle86DFs", t: "Reloj flamenco: tanguillo", who: "Faustino Núñez" }] },
         { nombre: "Farruca", txt: [["Más lenta y en modo menor.", ["ap1311"]], ["Tangos lentos con aire de tiento-zambra; el nombre alude a gallegos y asturianos, aunque su origen gallego es improbable. Copla de cuatro octosílabos.", ["fp:palo:farruca"]]],
           ej: [{ id: "fBefsNiLrhg", t: "Antonio Gades – Farruca (1969)", who: "Antonio Gades" }] },
         { nombre: "Zambra", txt: [["Parecida al tango, lenta, con aire morisco; procede de Granada.", ["ap1311"]], ["Variedad de tango del Sacromonte y, después, estilo teatral que popularizaron Manolo Caracol y Lola Flores desde 1944. Compás de tangos-tientos, pausado.", ["fp:palo:zambra"]]],
@@ -435,8 +450,42 @@ window.ASIGNATURAS.push({
       fuentes: ["ap1311", "fp:palo:tangos", "fp:palo:tientos", "fp:palo:tanguillos", "fp:palo:farruca", "fp:palo:zambra", "fp:palo:rumbas", "fp:ant:tango-americano"]
     },
 
+    /* ======================= RUMBA ======================= */
+    {
+      id: "rumba", nombre: "Rumba", familia: "Tangos", examen: true, practica: true,
+      claves: { palo: ["rumba"], familia: ["tango"], compas: ["binario", "2/4", "4/4"], modo: ["flamenco", "mayor", "menor", "frigio"] },
+      corto: { modo: "Admite modo flamenco, mayor y menor", compas: "Binario, más rápido que el tango", pos: "No la especifican las fuentes", familia: "Tangos" },
+      resumen: [["El mismo palo que el tango, pero más rápido, con tumbao y elementos afrocubanos.", ["apc"]]],
+      origen: [
+        ["Forma parte de la familia del tango.", ["ap1311"]],
+        ["Género de origen afrocubano, incluido entre los cantes de ida y vuelta. Habría surgido a principios del siglo XX de la disolución de la guaracha junto con elementos del complejo de los tangos, en piezas llamadas rumbitas, rumbas o chuflas, muchas del repertorio de revista. Como fandango o tango, la palabra designó primero una reunión festiva.", ["fp:palo:rumbas"]]
+      ],
+      familiaTxt: [
+        ["Familia del tango: tientos (más lentos), rumba (más rápida) y tango de Cádiz o tanguillo como precursor.", ["apc", "ap1311"]],
+        ["Antecedentes: la guaracha y la rumba cubana; de ahí la rumba flamenca y, más tarde, la rumba catalana.", ["fp:palo:rumbas"]]
+      ],
+      posiciones: [["Las fuentes consultadas no fijan una posición propia; admite los tres modos.", ["fp:palo:rumbas"]]],
+      estructura: [["Como por bulerías, por rumba entra todo tipo de letras: es un palo de canción y de fiesta.", ["fp:palo:rumbas"]]],
+      compas: [
+        ["Binario, cercano al tumbao de la rumba cubana pero con acompañamiento de guaracha. La célula de habanera reparte los acentos: 1 y 3 en el grave, y las palmas marcan el 2 y el 4.", ["fp:palo:rumbas"]],
+        ["Más rápida que el tango.", ["apc"]]
+      ],
+      ritmo: "rumba",
+      modo: [["Puede usar las tres tonalidades del flamenco: modo flamenco, mayor y menor.", ["fp:palo:rumbas"]]],
+      ejemplos: [
+        { id: "2oyhlad64-s", t: "Paco de Lucía – Entre dos aguas (1976)", who: "Paco de Lucía" },
+        { id: "tlEZmMgfviU", t: "Camarón – Volando voy", who: "Camarón de la Isla" },
+        { id: "r3vyQayxgO8", t: "Rumba – Chano Lobato", who: "Chano Lobato" },
+        { id: "5ziRT62mRqw", t: "Rumba catalana – Peret", who: "Peret" },
+        { id: "Zajky6pW69E", t: "Lola Flores y «El Pescaílla»", who: "Lola Flores / El Pescaílla" }
+      ],
+      sub: [],
+      fuentes: ["ap1311", "apc", "fp:palo:rumbas"]
+    },
+
     /* ======================= SEGUIRIYA ======================= */
     {
+      practica: true,
       id: "seguiriya", nombre: "Seguiriya", familia: "Seguiriyas", examen: false,
       claves: { palo: ["seguiriya", "siguiriya", "seguirilla"], familia: ["seguiriya", "siguiriya"], compas: ["12", "3/4", "amalgama"], modo: ["flamenco", "frigio"], pos: ["medio", "la"] },
       corto: { modo: "Modo flamenco (cabales en mayor)", compas: "12 tiempos (2+2+3+3+2)", pos: "Por medio (La)", familia: "Seguiriyas" },
@@ -452,7 +501,7 @@ window.ASIGNATURAS.push({
       posiciones: [["La seguiriya se acompaña por medio (La); la liviana y la serrana, por arriba (Mi).", ["fp:palo:livianas", "fp:palo:serrana"]]],
       estructura: [
         ["La copla de seguiriya tiene cuatro versos de 6-6-11-6 sílabas, con rima asonante en los pares; el tercero, el «verso largo», se parte en 5+6. A veces solo tiene tres versos. La tanda suele rematar con un cambio o con una cabal en modo mayor.", ["fp:palo:seguiriyas", "fp:pagina:formas", "fp:pagina:terminologia"]],
-        ["No hay que confundirla con la seguidilla (7a-5b-7c-5b, como la que se anotó en clase): esa es la estrofa de la liviana y la serrana.", ["fp:palo:livianas", "fp:palo:serrana", "fp:ant:seguidillas-gitanas"]]
+        ["En clase se dio la métrica 7a-5b-7c-5b, con rima asonante en los pares (también hexasílabos o heptasílabos); aparece igual en los dos apuntes. Es el esquema de la seguidilla, que Flamencópolis asigna a la liviana y la serrana.", ["ap1411", "apc", "fp:palo:livianas"]]
       ],
       compas: [
         ["Ciclo rítmico de 12 tiempos: 2+2+3+3+2.", ["ap1411"]],
@@ -461,6 +510,7 @@ window.ASIGNATURAS.push({
       ritmo: "seguiriya",
       modo: [["Modo flamenco; las cabales se cantan y acompañan en modo mayor.", ["fp:palo:seguiriyas", "fp:palo:cabales"]]],
       ejemplos: [
+        { id: "7MSHyF4D-yk", t: "Camarón – Si acaso muero (seguiriyas de Cádiz, 1969)", who: "Camarón de la Isla", ap: true, nota: "Audición de clase." },
         { id: "OEuI68IPcaI", t: "Reloj flamenco: seguiriya", who: "Faustino Núñez" },
         { id: "T2Kfn4g1ipw", t: "Antonio Mairena – Seguiriyas", who: "Antonio Mairena" },
         { id: "i3ES_XBs9ZI", t: "Mayte Martín – Liviana, serrana, bambera, abandolao (Nîmes 2015)", who: "Mayte Martín", ap: true, nota: "Audición de clase: liviana y serrana." },
@@ -468,7 +518,7 @@ window.ASIGNATURAS.push({
       ],
       sub: [
         { nombre: "Liviana", txt: [["Cante «aliviado» que servía de preámbulo a la serrana; referencias desde 1827 (Lázaro Quintana, en Cádiz). Compás de seguiriya, modo flamenco, por arriba. Copla de seguidilla con terceto.", ["fp:palo:livianas"]]],
-          ej: [{ id: "9hMlw7rcfos", t: "Antonio Mairena – Liviana y toná liviana", who: "Antonio Mairena" }] },
+          ej: [{ id: "4vpLB_rj_6w", t: "Pepe de la Matrona – Liviana (Antología de Hispavox, 1954)", who: "Pepe de la Matrona", ap: true, nota: "Audición de clase: «De quién son estos machos»." }, { id: "9hMlw7rcfos", t: "Antonio Mairena – Liviana y toná liviana", who: "Antonio Mairena" }] },
         { nombre: "Serrana", txt: [["Muy cercana a la caña y al polo, pero en compás de seguiriya. Silverio unió liviana, serrana y macho en un solo cante. Temas serranos: contrabandistas, pastores, bandoleros. Por arriba.", ["fp:palo:serrana"]]],
           ej: [{ id: "uku6Pg1MgBg", t: "Fosforito por serranas", who: "Fosforito" }] },
         { nombre: "Cabales", txt: [["Seguiriyas de cambio que pasan del modo flamenco al mayor; muy agudas, suelen cerrar la tanda. Atribuidas a El Planeta, El Fillo y Silverio.", ["fp:palo:cabales"]]],
@@ -479,6 +529,7 @@ window.ASIGNATURAS.push({
 
     /* ======================= ALEGRÍAS ======================= */
     {
+      practica: true,
       id: "alegrias", nombre: "Alegrías", familia: "Cantiñas", examen: true,
       claves: { palo: ["alegria", "cantina"], familia: ["cantina"], compas: ["12", "amalgama", "solea"], modo: ["mayor"], pos: ["mi mayor", "la mayor", "arriba", "medio"] },
       corto: { modo: "Mayor", compas: "12 tiempos, como la soleá (algo más rápido)", pos: "Mi mayor o La mayor (p. ej. al 3 por medio = Do)", familia: "Cantiñas" },
@@ -531,6 +582,7 @@ window.ASIGNATURAS.push({
 
     /* ======================= FANDANGOS ======================= */
     {
+      practica: true,
       id: "fandangos", nombre: "Fandangos", familia: "Fandangos", examen: false,
       claves: { palo: ["fandango", "malaguena", "rondena"], familia: ["fandango"], compas: ["3/4", "ternario", "libre", "abandolao"], modo: ["bimodal", "mayor"], pos: ["arriba", "medio"] },
       corto: { modo: "Bimodal (guitarra en modo flamenco, copla en mayor)", compas: "3/4 (Huelva, abandolao) o libre", pos: "Por arriba (copla en Do) o por medio (copla en Fa)", familia: "Fandangos" },
@@ -564,11 +616,13 @@ window.ASIGNATURAS.push({
       ejemplos: [
         { id: "YRCIn0GHxig", t: "Fandangos – Paco Toronjo (1989)", who: "Paco Toronjo", ap: true, nota: "Fandango de Huelva." },
         { id: "uA9ItHwiNPk", t: "Compás con nudillos: fandangos de Huelva", who: "Aprendiz Flamenco" },
-        { id: "P1o-owTyJkk", t: "Rocío Márquez – Recuerdos del Canario (malagueña)", who: "Rocío Márquez", ap: true },
+        { id: "P1o-owTyJkk", t: "Rocío Márquez – Recuerdos del Canario (malagueña)", who: "Rocío Márquez", ap: true, nota: "En clase: malagueña del Canario." },
         { id: "JEICh-oYTo0", t: "Enrique Morente por malagueñas", who: "Enrique Morente" },
         { id: "m-LjcSVsUg4", t: "Enrique Morente por rondeñas", who: "Enrique Morente" },
         { id: "34Ymvdh6Sy4", t: "Manolo Sanlúcar – Rondeña «Oración» (1990)", who: "Manolo Sanlúcar", nota: "Rondeña de guitarra." },
-        { id: "dS6ZNQ2k8ng", t: "Granados: Goyescas, «El fandango de candil»", who: "Alicia de Larrocha", ap: true },
+        { id: "dS6ZNQ2k8ng", t: "Granados: Goyescas, «El fandango de candil»", who: "Alicia de Larrocha", ap: true, clasica: true },
+        { id: "43KTuuz40ZE", t: "Albéniz: «Rumores de la Caleta» (malagueña)", who: "Alfred Cortot (1930)", ap: true, clasica: true, nota: "Fandango flamenco con ritornello y sección cantable en mayor, según los apuntes." },
+        { id: "F2ksNyyuViQ", t: "Lecuona: Malagueña (suite Andalucía)", who: "Ernesto Lecuona (1954)", ap: true, clasica: true, nota: "Malagueña instrumental clásica." },
         { id: "CpjGYQE1C2U", t: "Rito y geografía del cante: fandangos naturales", who: "RTVE (documental)" }
       ],
       sub: [
@@ -585,11 +639,21 @@ window.ASIGNATURAS.push({
 
   /* ---------- CONTROL ---------- */
   control: {
-    texto: [["Parte teórica con 2 o 3 preguntas.", ["apctl"]]],
+    texto: [
+      ["Parte teórica, de una cara de folio, con 2 o 3 preguntas.", ["apctl", "apc"]],
+      ["Parte práctica: 8 o 9 audiciones para reconocer tango, seguiriya, fandango, soleá, alegrías y rumba (tango rápido con tumbao y aires afrocubanos).", ["apc"]],
+      ["Evaluación: la asistencia cuenta en torno al 80 % de la nota; el examen es el penúltimo día.", ["apc"]]
+    ],
     bloques: [
       { t: "Origen e historia del flamenco", ir: "historia" },
-      { t: "Palabras y conceptos útiles: falseta, tercio, palo, por arriba, por medio, 3 por medio, por abajo, 2 por arriba, 3 por arriba", ir: "conceptos" },
-      { t: "Un palo concreto (tango, alegrías, soleá o bulerías): origen, compás, armonía y ejemplos", ir: "palos" }
+      { t: "Vocabulario técnico: falseta, tercio, palo, por arriba, por medio, 3 por medio, por abajo, 2 por arriba, 3 por arriba", ir: "conceptos" },
+      { t: "Un palo concreto (tango, alegrías, soleá o bulerías): origen, compás, armonía y ejemplos", ir: "palos" },
+      { t: "Práctica: reconocer tango, seguiriya, fandango, soleá, alegrías y rumba en 8-9 audiciones", ir: "practicar" }
     ]
-  }
+  },
+  noLocalizadas: [
+    "Martinete de Manuel Valencia (Perico el Tito), «Por qué le pegas tú a mi pare».",
+    "Saeta de Manuel Mairena «Contemplemos el Gran Poder» (hay otras saetas suyas en la ficha).",
+    "Malagueña de «el Canario» en una grabación antigua (se usa la versión de Rocío Márquez)."
+  ]
 });

@@ -229,7 +229,8 @@ V.compas = () => {
 };
 V.control = () => A.control ? `<h1>El control</h1><div class="lect">${par(A.control.texto)}</div><div class="rej">${A.control.bloques.map(b => `<a class="ficha" href="${h(b.ir)}"><h3>${esc(b.t.split(":")[0])}</h3><p>${esc(b.t.includes(":") ? b.t.split(":").slice(1).join(":") : "")}</p></a>`).join("")}</div>
   <h2>Guion para responder por un palo</h2><ol class="pasos"><li>Origen</li><li>Familia y antecedentes</li><li>Compás</li><li>Armonía (modo y posición)</li><li>Estructura</li><li>Ejemplos (intérprete y obra)</li></ol>
-  <div class="rej">${unidades().filter(p => p.examen).map(ficha).join("")}</div>` : "<h1>Control</h1><p>Sin información todavía.</p>";
+  <div class="rej">${unidades().filter(p => p.examen).map(ficha).join("")}</div>
+  ${A.noLocalizadas ? `<h2>Audiciones de clase no localizadas en YouTube</h2><ul>${A.noLocalizadas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}` : "<h1>Control</h1><p>Sin información todavía.</p>";
 V.fuentes = () => {
   const F = A.fuentes || {}, ks = Object.keys(F);
   const grupo = (tipo, tit) => { const l = ks.filter(k => F[k].tipo === tipo).map(k => fuenteInfo(k)); return l.length ? `<h2>${tit}</h2><ul class="biblio">${l.map(i => `<li>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.cita)}</a>` : esc(i.cita)}</li>`).join("")}</ul>` : ""; };
@@ -270,14 +271,17 @@ const EXAM_CAMPOS = [
 ];
 function pintarExamen(z) {
   if (SIN_EMBED) { z.innerHTML = '<div class="aviso"><p>El examen de prueba necesita reproducir YouTube dentro de la página, y esta vista no lo permite. Ábrelo desde GitHub Pages.</p></div>'; return; }
-  const noVale = v => /Faustino|Flamencópolis|Aprendiz|Larrocha|Berganza/i.test(v.who || "");
-  const ps = unidades().filter(p => p.claves && (p.ejemplos || []).some(v => !noVale(v)));
-  const p = pick(ps), v = pick(p.ejemplos.filter(v => !noVale(v)));
-  const total = EXAM_CAMPOS.length + 1;
-  z.innerHTML = `<div class="preg examen"><p class="marcador" id="mEx">${pex.aud ? `Llevas ${pex.ok} de ${pex.n} respuestas correctas en ${pex.aud} audiciones` : "Escucha la audición y rellena los campos, como en el control."}</p>
+  const noVale = v => v.clasica || /Faustino|Flamencópolis|Aprendiz|Larrocha|Berganza|Baile|RTVE/i.test(v.who || "");
+  const enPractica = unidades().filter(p => p.practica);
+  const ps = (enPractica.length ? enPractica : unidades()).filter(p => p.claves && (p.ejemplos || []).some(v => !noVale(v)));
+  const p = pick(ps), vs = p.ejemplos.filter(v => !noVale(v)), deClase = vs.filter(v => v.ap);
+  const v = deClase.length && Math.random() < 0.7 ? pick(deClase) : pick(vs);
+  const campos = EXAM_CAMPOS.filter(c => p.claves[c.k]);
+  const total = campos.length + 1;
+  z.innerHTML = `<div class="preg examen"><p class="marcador" id="mEx">${pex.aud ? `Llevas ${pex.ok} de ${pex.n} respuestas correctas en ${pex.aud} audiciones` : "Escucha la audición y rellena los campos. Suenan los palos de la parte práctica del control (tango, seguiriya, fandango, soleá, alegrías y rumba), con preferencia por las audiciones citadas en clase."}</p>
     <div class="video oculta" style="max-width:560px"><div class="pant"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&controls=0&rel=0" allow="autoplay; encrypted-media" title="Audición"></iframe></div><div class="tapa" id="tapa">Sonando… (el título está tapado)<br><small>Si no suena, toca aquí para destapar el reproductor y darle al play</small></div></div>
     <form id="fEx" autocomplete="off">
-    ${EXAM_CAMPOS.map(c => `<label class="campoEx" id="l-${c.k}"><span>${c.t}</span><input name="${c.k}" placeholder="${esc(c.ph)}"><output></output></label>`).join("")}
+    ${campos.map(c => `<label class="campoEx" id="l-${c.k}"><span>${c.t}</span><input name="${c.k}" placeholder="${esc(c.ph)}"><output></output></label>`).join("")}
     <label class="campoEx" id="l-origen"><span>¿Cómo surge? (origen)</span><textarea name="origen" rows="3" placeholder="Escribe lo que recuerdes de su origen"></textarea><output></output></label>
     <div class="btns"><button class="b" type="submit">Corregir</button><button class="b sec" type="button" id="saltar">Otra audición</button></div></form>
     <div id="resEx" hidden></div></div>`;
@@ -287,7 +291,7 @@ function pintarExamen(z) {
     e.preventDefault();
     const f = e.target; if (f.dataset.hecho) return; f.dataset.hecho = 1;
     let ok = 0;
-    EXAM_CAMPOS.forEach(c => {
+    campos.forEach(c => {
       const bien = casa(f[c.k].value, p.claves[c.k]); if (bien) ok++;
       const l = $("#l-" + c.k); l.classList.add(bien ? "ok" : "ko");
       l.querySelector("output").textContent = (bien ? "✓ " : "✗ ") + "Respuesta de la ficha: " + c.sol(p);
@@ -334,7 +338,7 @@ function pintarPractica() {
     const ps = unidades().filter(p => (p.ejemplos || []).length);
     if (SIN_EMBED) { z.innerHTML = '<div class="aviso"><p>La audición necesita reproducir YouTube dentro de la página, y esta vista no lo permite. Ábrela desde GitHub Pages.</p></div>'; return; }
     const expl = v => /Faustino|Flamencópolis|Aprendiz/i.test(v.who || "");
-    const ps2 = ps.filter(p => p.ejemplos.some(v => !expl(v))); const p = pick(ps2), v = pick(p.ejemplos.filter(v => !expl(v)));
+    const ps2 = ps.filter(p => p.ejemplos.some(v => !expl(v) && !v.clasica)); const p = pick(ps2), vs = p.ejemplos.filter(v => !expl(v) && !v.clasica), dc = vs.filter(v => v.ap), v = dc.length && Math.random() < 0.7 ? pick(dc) : pick(vs);
     z.innerHTML = `<div class="preg"><p class="marcador">Aciertos: ${punt.ok} de ${punt.n}</p><p class="q">Escucha y di qué palo es</p>
       <div class="video oculta" style="max-width:560px"><div class="pant"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&controls=0&rel=0" allow="autoplay; encrypted-media" title="Audición"></iframe></div><div class="tapa" id="tapa">Sonando… (el título está tapado)<br><small>Si no suena, toca aquí para destapar el reproductor y darle al play</small></div></div>
       <div class="ops" style="margin-top:12px">${shuffle(unidades().filter(x => x.ejemplos && x.ejemplos.length)).map(x => `<button type="button" data-id="${esc(x.id)}">${esc(x.nombre)}</button>`).join("")}</div>
