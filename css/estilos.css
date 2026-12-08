@@ -180,3 +180,4 @@ th{font-size:14px;color:var(--mute)}
 .campoEx.ok output{color:var(--ok)}.campoEx.ko output{color:var(--mal)}
 .autoev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;color:var(--ink);font-weight:600}
 #resEx{margin-top:16px;border-top:1px solid var(--linea);padding-top:12px}
+.sinRed{background:var(--albero);color:#1d1716;font-weight:600;text-align:center;padding:8px 14px;font-size:15px}

@@ -17,6 +17,8 @@ La asignatura **Músicas españolas de tradición oral y urbana** está creada c
 - En el móvil se puede añadir a la pantalla de inicio desde el menú del navegador («Añadir a pantalla de inicio»).
 - En local: abre `index.html` o sirve la carpeta con `python3 -m http.server`.
 
+**Sin conexión:** basta con abrirla una vez con internet; después funciona sin red (todo menos los vídeos de YouTube, la audición y el examen de prueba). Si cambias archivos, sube `VERSION` en `sw.js` y el `?v=` de `index.html`.
+
 Lo que marcas como estudiado y tus preferencias se guardan solo en el navegador de cada dispositivo.
 
 ## Activar GitHub Pages (una vez)

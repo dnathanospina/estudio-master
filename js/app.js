@@ -311,6 +311,7 @@ function pintarExamen(z) {
 function pintarPractica() {
   const z = $("#zona"); if (!z) return;
   if (!unidades().length) { z.innerHTML = '<p class="sub">Todavía no hay contenido para practicar en esta asignatura.</p>'; return; }
+  if ((modo === "examen" || modo === "audicion") && !navigator.onLine) { z.innerHTML = '<div class="aviso"><p>Este modo necesita conexión porque las audiciones se reproducen desde YouTube. Sin red puedes usar el test de características y las tarjetas de repaso.</p></div>'; return; }
   if (modo === "examen") return pintarExamen(z);
   if (modo === "test") {
     const P = preguntaTest();
@@ -412,6 +413,10 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("input", e => { if (e.target.id === "bpm") { $("#bpmV").textContent = e.target.value; if (timer) { const r = A.ritmos[$("#selRitmo").value]; tocar(r, +e.target.value, "relojC", "cuentaC"); } } });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#resBuscar").hidden = true; });
+if ("serviceWorker" in navigator && !SIN_EMBED && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }
+const avisoRed = () => { let a = $("#sinRed"); if (navigator.onLine) { if (a) a.remove(); return; } if (!a) { a = document.createElement("div"); a.id = "sinRed"; a.className = "sinRed"; a.textContent = "Sin conexión: puedes estudiar todo, pero los vídeos de YouTube no se reproducen hasta que vuelva la red."; document.body.prepend(a); } };
+window.addEventListener("online", () => { avisoRed(); if (location.hash.includes("practicar")) pintarPractica(); });
+window.addEventListener("offline", avisoRed); avisoRed();
 if (!AS.length) $("#vista").innerHTML = "<p>No se han cargado los datos.</p>";
 else { const g = store.get("asig", ""); if (!location.hash && g && AS[0].id !== g && AS.some(a => a.id === g)) location.hash = g + "-inicio"; else render(); }
 }
