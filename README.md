@@ -9,7 +9,7 @@ Ahora mismo contiene **El flamenco y su presencia en la música clásico-académ
 
 Cada dato lleva una etiqueta con su fuente: los apuntes de clase (con la fecha) o la página de [Flamencópolis](https://expoflamenco.com/flamencopolis/) (Faustino Núñez) de la que sale. Los textos resumen esas fuentes con palabras propias.
 
-La asignatura **Músicas españolas de tradición oral y urbana** está creada como plantilla vacía (`data/tradicion-oral.js`).
+La asignatura **Músicas españolas de tradición oral y urbana** (`data/tradicion-oral.js`) tiene teoría, géneros (romance, seguidilla, jota, fandango), glosario y examen a partir de los apuntes de clase; pendiente de completar con los PowerPoint del profesor.
 
 ## Cómo abrirla
 

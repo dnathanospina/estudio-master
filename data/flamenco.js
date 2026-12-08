@@ -85,6 +85,7 @@ window.ASIGNATURAS.push({
   fpCita: "NÚÑEZ, Faustino. {t}. En: Flamencópolis [en línea]. ExpoFlamenco [consulta: 8 diciembre 2026]. Disponible en: {u}",
 
   /* ---------- INTRODUCCIÓN E HISTORIA ---------- */
+  introTitulo: "Qué es el flamenco",
   intro: [
     ["En clase se definió el flamenco como un arte complejo y reconocible que se manifiesta sobre todo en la música, aunque también está presente en la literatura, la danza y la moda. Hoy está considerado Patrimonio de la Humanidad.", ["ap1809"]],
     ["Tiene tres componentes: el cante, que es el centro de todo y lo más difícil de entender al principio; el toque, muy evolucionado hoy; y el baile, el que más se ha difundido internacionalmente.", ["ap1809"]],

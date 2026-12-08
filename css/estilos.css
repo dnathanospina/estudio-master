@@ -181,3 +181,8 @@ th{font-size:14px;color:var(--mute)}
 .autoev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;color:var(--ink);font-weight:600}
 #resEx{margin-top:16px;border-top:1px solid var(--linea);padding-top:12px}
 .sinRed{background:var(--albero);color:#1d1716;font-weight:600;text-align:center;padding:8px 14px;font-size:15px}
+
+/* teoría */
+.analisis{border:1px solid var(--linea);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--panel)}
+.analisis pre{margin:6px 0 0;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+section > h2{scroll-margin-top:110px}
