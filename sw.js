@@ -1,14 +1,14 @@
 /* Service worker: permite usar la app sin conexión.
    Al cambiar archivos, sube VERSION (y el ?v= de index.html). */
-const VERSION = "v12";
+const VERSION = "v13";
 const CACHE = "estudio-master-" + VERSION;
 const ARCHIVOS = [
   "./",
   "index.html",
-  "css/estilos.css?v=12",
-  "js/app.js?v=12",
-  "data/flamenco.js?v=12",
-  "data/tradicion-oral.js?v=12",
+  "css/estilos.css?v=13",
+  "js/app.js?v=13",
+  "data/flamenco.js?v=13",
+  "data/tradicion-oral.js?v=13",
   "manifest.webmanifest",
   "img/icono.svg",
   "img/icono-180.png",

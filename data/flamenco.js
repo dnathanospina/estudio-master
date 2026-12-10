@@ -352,7 +352,7 @@ window.ASIGNATURAS.push({
 
   /* ---------- VISTA GENERAL DE LOS PALOS (tabla resumen) ---------- */
   tablaPalos: {
-    columnas: [["origen", "Origen"], ["familia", "Familia y antecedentes"], ["compas", "Compás y palmas"], ["estructura", "Estructura"], ["modo", "Modo"], ["pos", "Posición"]],
+    columnas: [["compas", "Compás y palmas"], ["origen", "Origen"], ["familia", "Familia y antecedentes"], ["estructura", "Estructura"], ["modo", "Modo"], ["pos", "Posición"]],
     filas: {
       tonas: {
         origen: ["De los cantes más antiguos; «toná» viene de tonada. Algunas eran cantos de trabajo mezclados con el folclore.", ["apc"]],

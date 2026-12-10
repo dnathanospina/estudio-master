@@ -181,15 +181,18 @@ function ficha(p) {
   ${p.examen ? '<span class="chip">Entra en el control</span> ' : ""}<span class="chip g">${esc(p.familia)}</span>
   ${c.compas ? `<dl><dt>${ET().compas}</dt><dd>${esc(c.compas)}</dd><dt>${ET().modo}</dt><dd>${esc(c.modo)}</dd><dt>${ET().pos}</dt><dd>${esc(c.pos)}</dd></dl>` : ""}</a>`;
 }
-const tablaPalos = () => {
-  const T = A.tablaPalos; if (!T) return "";
+V.tabla = () => {
+  const T = A.tablaPalos; if (!T) return V.palos();
   const filas = unidades().filter(p => T.filas[p.id]);
-  return `<h2 id="vista-general">Vista general</h2><p class="sub">Desliza la tabla en horizontal en el móvil. En gris, lo que viene de Flamencópolis.</p>
-  <div class="tpalos"><table><thead><tr><th>Palo</th>${T.columnas.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
-  ${filas.map(p => `<tr><th><a href="${h("palo-" + p.id)}">${esc(p.nombre)}</a>${p.examen ? '<span class="mini">Control</span>' : ""}</th>${T.columnas.map(([k]) => { const c = T.filas[p.id][k]; return c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>"; }).join("")}</tr>`).join("")}
-  </tbody></table></div><h2>Fichas</h2>`;
+  const conF = store.get("tabla-fuentes", false);
+  return `<div class="hoja-cab"><h1>Tabla de palos</h1>
+  <label class="chk"><input type="checkbox" id="verFuentes" ${conF ? "checked" : ""}> Mostrar fuentes</label></div>
+  <p class="sub">Cada fila es un palo; pulsa el nombre para abrir su ficha. Celdas en gris: dato de Flamencópolis (los apuntes no lo dan).</p>
+  <div class="hoja${conF ? "" : " sinF"}"><table><thead><tr><th>Palo</th>${T.columnas.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
+  ${filas.map(p => `<tr><th><a href="${h("palo-" + p.id)}">${esc(p.nombre)}</a></th>${T.columnas.map(([k]) => { const c = T.filas[p.id][k]; return c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>"; }).join("")}</tr>`).join("")}
+  </tbody></table></div>`;
 };
-V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}${tablaPalos()}<div class="rej">${unidades().map(ficha).join("")}</div>`;
+V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}${A.tablaPalos ? `<p><a class="b sec" href="${h("tabla")}">Ver todos los palos en una tabla</a></p>` : ""}<div class="rej">${unidades().map(ficha).join("")}</div>`;
 V.palo = id => {
   const p = unidades().find(x => x.id === id); if (!p) return V.palos();
   const hechos = store.get("hechos-" + A.id, []), c = p.corto || {};
@@ -408,7 +411,7 @@ function buscar(q) {
 }
 
 /* ---------- navegación ---------- */
-const SECC = [["inicio", "Inicio"], ["teoria", "Teoría"], ["palos", null], ["audiciones", "Audiciones"], ["historia", "Historia"], ["conceptos", "Conceptos"], ["compas", "Compás"], ["practicar", "Practicar"], ["control", "Control"], ["fuentes", "Fuentes"]];
+const SECC = [["inicio", "Inicio"], ["teoria", "Teoría"], ["palos", null], ["tabla", "Tabla"], ["audiciones", "Audiciones"], ["historia", "Historia"], ["conceptos", "Conceptos"], ["compas", "Compás"], ["practicar", "Practicar"], ["control", "Control"], ["fuentes", "Fuentes"]];
 const h = r => "#" + (AS.length > 1 && A !== AS[0] ? A.id + "-" : "") + r;
 function ruta() {
   let r = decodeURIComponent(location.hash.slice(1)) || "inicio";
@@ -422,14 +425,16 @@ function render() {
   const r = ruta();
   $("#selAsig").innerHTML = AS.map(a => `<option value="${esc(a.id)}" ${a === A ? "selected" : ""}>${esc(a.corto)}</option>`).join("");
   document.documentElement.style.setProperty("--asig", A.color || "#7a1f2b");
-  const visibles = SECC.filter(([k]) => (k !== "compas" || A.ritmos) && (k !== "control" || A.control) && (k !== "historia" || A.historia) && (k !== "teoria" || A.secciones) && (k !== "conceptos" || A.glosario || A.posiciones) && (k !== "audiciones" || A.audiciones));
+  const visibles = SECC.filter(([k]) => (k !== "compas" || A.ritmos) && (k !== "control" || A.control) && (k !== "historia" || A.historia) && (k !== "teoria" || A.secciones) && (k !== "conceptos" || A.glosario || A.posiciones) && (k !== "audiciones" || A.audiciones) && (k !== "tabla" || A.tablaPalos));
   const base = r.startsWith("palo-") ? "palos" : r;
   $("#nav").innerHTML = visibles.map(([k, t]) => `<a href="${h(k)}" ${k === base ? 'aria-current="page"' : ""}>${esc(k === "conceptos" ? (A.etiquetaConceptos || t) : (t || etiqueta()))}</a>`).join("");
   const vista = r.startsWith("palo-") ? V.palo(r.slice(5)) : (V[r] || V.inicio)();
   $("#vista").innerHTML = vista;
+  $("#vista").classList.toggle("ancho", r === "tabla");
   document.title = (r.startsWith("palo-") ? (unidades().find(p => p.id === r.slice(5)) || {}).nombre + " · " : "") + A.corto + " · Estudio Máster";
   window.scrollTo(0, 0);
   if (r === "practicar") pintarPractica();
+  const vf = $("#verFuentes"); if (vf) vf.addEventListener("change", () => { store.set("tabla-fuentes", vf.checked); $(".hoja").classList.toggle("sinF", !vf.checked); });
 }
 window.addEventListener("hashchange", render);
 $("#selAsig").addEventListener("change", e => { A = AS.find(a => a.id === e.target.value) || AS[0]; store.set("asig", A.id); location.hash = h("inicio").slice(1); render(); });
