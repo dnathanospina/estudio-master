@@ -350,6 +350,77 @@ window.ASIGNATURAS.push({
     ]
   },
 
+  /* ---------- VISTA GENERAL DE LOS PALOS (tabla resumen) ---------- */
+  tablaPalos: {
+    columnas: [["origen", "Origen"], ["familia", "Familia y antecedentes"], ["compas", "Compás y palmas"], ["estructura", "Estructura"], ["modo", "Modo"], ["pos", "Posición"]],
+    filas: {
+      tonas: {
+        origen: ["De los cantes más antiguos; «toná» viene de tonada. Algunas eran cantos de trabajo mezclados con el folclore.", ["apc"]],
+        familia: ["Toná chica y grande, pregón, debla, carcelera, martinete, saeta y nana. Antecedentes: romances y tonadas a palo seco.", ["apc", "fp:palo:tonas"]],
+        compas: ["Ritmo libre, sin palmas (a palo seco). El martinete lleva patrón de seguiriya.", ["apc"]],
+        estructura: ["Cuarteta octosilábica (abcb), a veces con terceto de remate; dos a cuatro tercios. La grande alarga los tercios con más melisma.", ["apc"]],
+        modo: ["Parte frigia y parte jónica. Debla, saeta y nana en frigio; carcelera en jónico.", ["apc"]],
+        pos: ["Sin guitarra.", ["apc"]]
+      },
+      solea: {
+        origen: ["Hacia 1800-1850, al «agitanar» o jalear la música andaluza (jaleos, boleros jaleados). Cádiz, desde 1800.", ["apc", "ap0210"]],
+        familia: ["Soleá, caña y polo; emparentadas: alegrías, bulerías, soleá por bulerías. Antecedentes: polo (3/8), jaleos, jotas, seguidillas, fandangos.", ["apc", "ap0210"]],
+        compas: ["12 tiempos: 3+3+2+2+2. Acéfalo (se cuenta desde el 12), cierra en el 10, tensión en el 3.", ["apc", "ap1610"]],
+        estructura: ["Introducción y ayeo; tercios (cuarteta y terceto) con falsetas; tercio valiente o macho; puede acabar en escobilla.", ["apc"]],
+        modo: ["Tonalidad flamenca (frigio mayorizado, en Mi).", ["apc", "ap1610"]],
+        pos: ["Por arriba (Mi).", ["fp:palo:soleares"]]
+      },
+      bulerias: {
+        origen: ["Jerez: la soleá se terminaba acelerando. Primera grabada: la Niña de los Peines; datos desde 1910.", ["apc", "ap1610"]],
+        familia: ["Familia de la soleá. Antecedentes: jaleos, chuflas y tiranas. Forma mixta: soleá por bulerías.", ["apc"]],
+        compas: ["Compás de soleá rápido, se siente en 6 (6/8 + 3/4). Acentos en el 7 y el 8 desde «Soniquete».", ["apc", "ap1610"]],
+        estructura: ["Admite casi todo en estrofas y temas.", ["ap1610"]],
+        modo: ["Modo flamenco; algún ejemplo en mayor.", ["apc", "ap1610"]],
+        pos: ["Por medio (La).", ["fp:pagina:armonia"]]
+      },
+      tangos: {
+        origen: ["De América (Antillas, Caribe) y antes de África (-ngo), llegado con la esclavitud; se aflamenca a partir del tanguillo de Cádiz.", ["apc", "ap1311"]],
+        familia: ["Tientos (más lento), rumba (más rápida) y tanguillo (precursor). Mismo compás: farruca, zambra y milonga.", ["apc"]],
+        compas: ["Binario: 4/4 (también 8/8). Primer tiempo en silencio; cierre 3+3+2.", ["apc", "ap1311"]],
+        estructura: ["Introducción de guitarra, coplas (soleares cortas o grandes) y remate.", ["fp:palo:tangos"]],
+        modo: ["Modo flamenco; algunas variantes en mayor o menor.", ["fp:palo:tangos"]],
+        pos: ["Por medio (La).", ["fp:palo:tangos"]]
+      },
+      rumba: {
+        origen: ["El tango más rápido, con aires afrocubanos. Flamencópolis: de la guaracha cubana, a principios del XX.", ["apc", "fp:palo:rumbas"]],
+        familia: ["Familia del tango. Antecedentes: guaracha y rumba cubana.", ["apc", "fp:palo:rumbas"]],
+        compas: ["Binario, más rápido que el tango, con tumbao; palmas en el 2 y el 4.", ["apc", "fp:palo:rumbas"]],
+        estructura: ["Palo de canción y de fiesta: entra todo tipo de letras.", ["fp:palo:rumbas"]],
+        modo: ["Modo flamenco, mayor o menor.", ["fp:palo:rumbas"]],
+        pos: ["Sin posición propia en las fuentes.", ["fp:palo:rumbas"]]
+      },
+      seguiriya: {
+        origen: ["Principios del XIX, como playera (de plañideras) o seguidilla gitana ralentizada; o del martinete armonizado. Antecedente: la endecha.", ["apc"]],
+        familia: ["Liviana, serrana, cabales y seguiriya. Antecedentes: endecha, seguidilla gitana, tonás.", ["apc", "fp:palo:seguiriyas"]],
+        compas: ["12 tiempos: 2+2+3+3+2 (La-Sol-Fa-Mi-Mi), es decir, 3/4 + 6/8.", ["apc", "fp:pagina:compas"]],
+        estructura: ["Versos 7a-5b-7c-5b, rima asonante en los pares; empieza con ayeos o tiritis.", ["apc"]],
+        modo: ["Modo flamenco; cabales en mayor.", ["apc"]],
+        pos: ["Por medio (La); liviana y serrana, por arriba.", ["fp:palo:livianas"]]
+      },
+      alegrias: {
+        origen: ["Cádiz. 1866: Paco el Gandul (primera noticia); 1909: el Pena (primera grabación). De la soleá y los jaleos, sobre todo de la jota.", ["apc"]],
+        familia: ["Cantiñas: alegrías, caracoles, romeras, mirabrás, panaderos, la rosa. Antecedentes: soleá, jaleos, jota, seguidilla, fandango.", ["apc"]],
+        compas: ["Compás de soleá más ágil; marca el 7 y el 8 (acentos en 3, 6, 8, 10 y 12).", ["apc", "ap2011"]],
+        estructura: ["Tirititrán, cuartetas octosilábicas y juguetillos (7-5-7-5); una vuelta sobre la V y otra sobre la I.", ["apc", "ap2011"]],
+        modo: ["Mayor.", ["apc"]],
+        pos: ["Mi mayor o La mayor; a 3 por medio suena Do.", ["fp:palo:mirabras", "apc"]]
+      },
+      fandangos: {
+        origen: ["De América, con posible ascendencia africana (fanda = fiesta); anterior al flamenco. Antiguo (instrumental, 3/4) y cantable (folclórico desde el XVIII, flamenco desde finales del XIX).", ["apc"]],
+        familia: ["Malagueña, rondeña, granadina, minera, cartagenera, fandangos de Huelva y personales.", ["apc", "fp:palo:fandangos-personales"]],
+        compas: ["3/4 con ritmo abandolao (ciclo de dos compases); la copla flamenca, libre. En Huelva, palilleo de nudillos.", ["apc", "fp:palo:fandangos-de-huelva"]],
+        estructura: ["Copla de seis frases (I-IV-I-V-I-IV) con ritornello; cuarteta o quintilla octosilábica.", ["apc"]],
+        modo: ["Bimodal: instrumental en modo flamenco, copla en mayor.", ["apc"]],
+        pos: ["Por arriba (copla en Do) o por medio (copla en Fa); rondeña con la 6.ª en Re.", ["fp:palo:fandangos-de-huelva", "apc"]]
+      }
+    }
+  },
+
   /* ---------- FAMILIAS Y PALOS ---------- */
   familiasTexto: [
     ["Palos principales según los apuntes: fandangos, soleá, seguiriya, tangos, bulerías, alegrías o cantiñas, cantes de ida y vuelta, cantes de Levante o mineros, cantes aflamencados y tonás. Aquí están las fichas de los que se han visto en clase.", ["apc", "ap2309"]]

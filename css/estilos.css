@@ -203,3 +203,14 @@ p.amp{color:var(--mute);border-left:3px solid var(--linea);padding-left:10px}
 .aud .video .txt b:empty{display:none}
 .noloc{color:var(--mal);font-weight:600}
 h2 .f{margin-left:8px;vertical-align:middle}
+/* v12: tabla vista general de palos */
+.tpalos{overflow-x:auto;border:1px solid var(--linea);border-radius:12px;margin:10px 0 28px}
+.tpalos table{border-collapse:collapse;min-width:1100px;width:100%;font-size:15px;line-height:1.45}
+.tpalos th,.tpalos td{padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top;text-align:left}
+.tpalos thead th{background:var(--panel);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);position:sticky;top:0}
+.tpalos tbody th{position:sticky;left:0;background:var(--bg);min-width:120px;font-size:17px;border-right:1px solid var(--linea);z-index:1}
+.tpalos thead th:first-child{left:0;z-index:2}
+.tpalos tbody th a{text-decoration:none}
+.tpalos td.amp{color:var(--mute);background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.tpalos .mini{display:block;width:max-content;margin-top:4px;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--albero);color:#fff}
+.tpalos tbody tr:last-child th,.tpalos tbody tr:last-child td{border-bottom:0}

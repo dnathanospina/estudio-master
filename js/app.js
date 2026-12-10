@@ -181,7 +181,15 @@ function ficha(p) {
   ${p.examen ? '<span class="chip">Entra en el control</span> ' : ""}<span class="chip g">${esc(p.familia)}</span>
   ${c.compas ? `<dl><dt>${ET().compas}</dt><dd>${esc(c.compas)}</dd><dt>${ET().modo}</dt><dd>${esc(c.modo)}</dd><dt>${ET().pos}</dt><dd>${esc(c.pos)}</dd></dl>` : ""}</a>`;
 }
-V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}<div class="rej">${unidades().map(ficha).join("")}</div>`;
+const tablaPalos = () => {
+  const T = A.tablaPalos; if (!T) return "";
+  const filas = unidades().filter(p => T.filas[p.id]);
+  return `<h2 id="vista-general">Vista general</h2><p class="sub">Desliza la tabla en horizontal en el móvil. En gris, lo que viene de Flamencópolis.</p>
+  <div class="tpalos"><table><thead><tr><th>Palo</th>${T.columnas.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
+  ${filas.map(p => `<tr><th><a href="${h("palo-" + p.id)}">${esc(p.nombre)}</a>${p.examen ? '<span class="mini">Control</span>' : ""}</th>${T.columnas.map(([k]) => { const c = T.filas[p.id][k]; return c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>"; }).join("")}</tr>`).join("")}
+  </tbody></table></div><h2>Fichas</h2>`;
+};
+V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}${tablaPalos()}<div class="rej">${unidades().map(ficha).join("")}</div>`;
 V.palo = id => {
   const p = unidades().find(x => x.id === id); if (!p) return V.palos();
   const hechos = store.get("hechos-" + A.id, []), c = p.corto || {};
