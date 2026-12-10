@@ -342,6 +342,9 @@ window.ASIGNATURAS.push({
       { tit: "Remate con la clave del son (3+3+2)", f: ["fp:pagina:compas", "ap1311"], nota: "Pista para reconocer los tangos; en los apuntes, la agrupación 3+3+2.",
         bars: [{ ts: "4/4", s: "[8.:3 8.:3 8:2] r8 [8 8] r8" }] }
     ],
+    rumba: [
+      { tit: "Palmas por rumba", f: ["fp:palo:rumbas"], nota: "Binario: los graves marcan el 1 y el 3 y las palmas acentúan el 2 y el 4.", bars: [{ ts: "4/4", s: "r4:1 4:2> r4:3 4:4>" }, { ts: "4/4", s: "r4:1 4:2> r4:3 4:4>" }] }
+    ],
     fandango: [
       { tit: "Palilleo del fandango de Huelva", f: ["fp:pagina:compas", "fp:palo:fandangos-de-huelva"], nota: "Un patrón de bolero y medio (el segundo cortado); se marca con los nudillos.",
         bars: [{ ts: "3/4", s: "[8 16 16] [8 16 16] [8 8]" }, { ts: "3/4", s: "[8 16 16] 4 r4" }] },

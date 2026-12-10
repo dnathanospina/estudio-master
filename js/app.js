@@ -181,6 +181,11 @@ function ficha(p) {
   ${p.examen ? '<span class="chip">Entra en el control</span> ' : ""}<span class="chip g">${esc(p.familia)}</span>
   ${c.compas ? `<dl><dt>${ET().compas}</dt><dd>${esc(c.compas)}</dd><dt>${ET().modo}</dt><dd>${esc(c.modo)}</dd><dt>${ET().pos}</dt><dd>${esc(c.pos)}</dd></dl>` : ""}</a>`;
 }
+const miniRitmos = p => {
+  const l = p.ritmo && A.notacion ? A.notacion[p.ritmo] : null;
+  if (!l) return '<p class="sinR">Ritmo libre: sin palmas.</p>';
+  return `<div class="miniR">${l.map(n => `<figure><figcaption>${esc(n.tit)}${chips(n.f)}</figcaption>${notaSVG(n.bars)}</figure>`).join("")}</div>`;
+};
 V.tabla = () => {
   const T = A.tablaPalos; if (!T) return V.palos();
   const filas = unidades().filter(p => T.filas[p.id]);
@@ -189,7 +194,8 @@ V.tabla = () => {
   <label class="chk"><input type="checkbox" id="verFuentes" ${conF ? "checked" : ""}> Mostrar fuentes</label></div>
   <p class="sub">Cada fila es un palo; pulsa el nombre para abrir su ficha. Celdas en gris: dato de Flamencópolis (los apuntes no lo dan).</p>
   <div class="hoja${conF ? "" : " sinF"}"><table><thead><tr><th>Palo</th>${T.columnas.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
-  ${filas.map(p => `<tr><th><a href="${h("palo-" + p.id)}">${esc(p.nombre)}</a></th>${T.columnas.map(([k]) => { const c = T.filas[p.id][k]; return c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>"; }).join("")}</tr>`).join("")}
+  ${filas.map(p => `<tr><th rowspan="2"><a href="${h("palo-" + p.id)}">${esc(p.nombre)}</a></th>${T.columnas.map(([k]) => { const c = T.filas[p.id][k]; return c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>"; }).join("")}</tr>
+  <tr class="filaR"><td colspan="${T.columnas.length}">${miniRitmos(p)}</td></tr>`).join("")}
   </tbody></table></div>`;
 };
 V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}${A.tablaPalos ? `<p><a class="b sec" href="${h("tabla")}">Ver todos los palos en una tabla</a></p>` : ""}<div class="rej">${unidades().map(ficha).join("")}</div>`;

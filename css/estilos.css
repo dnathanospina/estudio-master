@@ -220,3 +220,9 @@ main.ancho{max-width:none}
 .hoja.sinF .f{display:none}
 .hoja .f{margin-top:3px}
 @media print{.top,.nav,.pie,.chk{display:none}.hoja{max-height:none;overflow:visible;border:0}.hoja table{min-width:0;font-size:10px}}
+.hoja tr.filaR td{background:var(--bg)!important;padding:4px 8px 8px}
+.miniR{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start}
+.miniR figure{margin:0;flex:0 1 auto}
+.miniR figcaption{font-size:12px;font-weight:700;color:var(--mute)}
+.miniR svg.nota{min-width:0!important;width:auto!important;height:80px!important;max-width:none!important}
+.sinR{margin:2px 0;font-size:13px;color:var(--mute);font-style:italic}
