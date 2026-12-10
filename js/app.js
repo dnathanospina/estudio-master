@@ -42,7 +42,8 @@ function chips(ks) {
   if (!ks || !ks.length) return "";
   return '<span class="f">' + ks.map(k => { const i = fuenteInfo(k); return i.url ? `<a class="${i.cls}" href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.cita)}">${esc(i.lab)}</a>` : `<span class="${i.cls}" title="${esc(i.cita)}">${esc(i.lab)}</span>`; }).join("") + "</span>";
 }
-const par = arr => (arr || []).map(([t, f]) => `<p>${esc(t)}${chips(f)}</p>`).join("");
+const esAmp = f => { const k = (f || [])[0], x = (A.fuentes || {})[k]; return !!x && x.tipo !== "apuntes"; };
+const par = arr => (arr || []).map(([t, f]) => `<p${esAmp(f) ? ' class="amp"' : ""}>${esc(t)}${chips(f)}</p>`).join("");
 const linea = arr => (arr || []).map(([t, f]) => `${esc(t)}${chips(f)}`).join(" ");
 
 /* ---------- vídeos ---------- */
@@ -180,7 +181,7 @@ function ficha(p) {
   ${p.examen ? '<span class="chip">Entra en el control</span> ' : ""}<span class="chip g">${esc(p.familia)}</span>
   ${c.compas ? `<dl><dt>${ET().compas}</dt><dd>${esc(c.compas)}</dd><dt>${ET().modo}</dt><dd>${esc(c.modo)}</dd><dt>${ET().pos}</dt><dd>${esc(c.pos)}</dd></dl>` : ""}</a>`;
 }
-V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}<div class="rej">${unidades().map(ficha).join("")}</div>`;
+V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}<div class="rej">${unidades().map(ficha).join("")}</div>`;
 V.palo = id => {
   const p = unidades().find(x => x.id === id); if (!p) return V.palos();
   const hechos = store.get("hechos-" + A.id, []), c = p.corto || {};
@@ -209,24 +210,34 @@ V.historia = () => `<h1>Origen e historia</h1>
   ${A.clasica ? `<h2>Relación del flamenco con la música clásica</h2><div class="lect">${par(A.clasica)}</div>${videos(A.clasicaEjemplos)}` : ""}`;
 V.conceptos = () => {
   const t = A.terminologia, P = A.posiciones, F = A.forma;
-  return `<h1>Conceptos</h1>
+  const gl = A.glosario || [], gClase = gl.filter(g => g.clase), gResto = gl.filter(g => !g.clase);
+  const art = g => `<article id="g-${slug(g.t)}"><h3>${esc(g.t)}</h3>${par(g.d)}</article>`;
+  return `<h1>${esc(A.etiquetaConceptos || "Conceptos")}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}
+  ${gClase.length ? `<h2>Vocabulario técnico de clase</h2><div class="glos">${gClase.map(art).join("")}</div>` : ""}
   ${t ? `<h2>Género, estilo, variante y versión</h2><div class="lect">${par(t.texto)}</div>
     <div class="esquema"><div><b>Género</b>${esc(t.esquema.genero)}</div><div><b>Estilo</b>${esc(t.esquema.estilo)}</div>${t.esquema.variantes.map(v => `<div><b>Variante</b>${esc(v.v)}<br><span class="sub">Versiones: ${v.versiones.map(esc).join("; ")}</span></div>`).join("")}</div><p class="sub">Esquema de los apuntes${chips(t.esquema.fuente)}</p>` : ""}
   ${P ? `<h2>Posiciones de la guitarra</h2><div class="lect">${par(P.texto)}</div>
-    <table class="stack"><thead><tr><th>Posición</th><th>Acorde</th><th>Palos</th></tr></thead><tbody>${P.tabla.map(r => `<tr><td><b>${esc(r.pos)}</b></td><td>${esc(r.nota)}</td><td>${esc(r.uso)}${chips(r.f)}</td></tr>`).join("")}</tbody></table>
-    <div class="aviso">${par(P.apuntes)}</div>` : ""}
+    <table class="stack"><thead><tr><th>Posición</th><th>Suena</th><th>Uso</th></tr></thead><tbody>${P.tabla.map(r => `<tr><td><b>${esc(r.pos)}</b></td><td>${esc(r.nota)}</td><td>${esc(r.uso)}${chips(r.f)}</td></tr>`).join("")}</tbody></table>
+    ${P.apuntes ? `<div class="aviso">${par(P.apuntes)}</div>` : ""}` : ""}
   ${F ? `<h2>Forma de un cante</h2><ol class="pasos">${F.pasos.map(s => `<li>${esc(s)}</li>`).join("")}</ol><div class="lect">${par(F.texto)}</div>` : ""}
-  ${A.glosario ? `<h2>Glosario</h2><div class="glos">${A.glosario.map(g => `<article id="g-${slug(g.t)}"><h3>${esc(g.t)}</h3>${par(g.d)}</article>`).join("")}</div>` : ""}`;
+  ${gResto.length ? `<h2>${gClase.length ? "Más términos" : "Glosario"}</h2><div class="glos">${gResto.map(art).join("")}</div>` : ""}`;
 };
 V.teoria = () => {
   const S = A.secciones || [];
   const lista = l => `<ul class="lect">${l.map(([t, f]) => `<li>${esc(t)}${chips(f)}</li>`).join("")}</ul>`;
   const tabla = t => `<div class="scroll"><table class="stack"><thead><tr>${t.cab.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.filas.map(r => `<tr>${r.map((c, i) => i === 0 ? `<td><b>${esc(c)}</b></td>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const anal = l => l.map(a => `<div class="analisis"><p><b>${esc(a.t)}</b> — ${esc(a.d)}</p><pre>Música: ${esc(a.m)}${a.x ? "\nTexto:  " + esc(a.x).replace(/\n/g, "\n        ") : ""}</pre></div>`).join("");
-  const bloque = b => `${b.sub ? `<h3>${esc(b.sub)}</h3>` : ""}${b.items ? `<div class="lect">${par(b.items)}</div>` : ""}${b.lista ? lista(b.lista) : ""}${b.tabla ? tabla(b.tabla) + (b.f ? `<p class="sub">Fuente${chips(b.f)}</p>` : "") : ""}${b.analisis ? anal(b.analisis) + (b.f ? `<p class="sub">Fuente${chips(b.f)}</p>` : "") : ""}`;
-  return `<h1>Teoría</h1>${A.intro ? `<div class="lect">${par(A.intro)}</div>` : ""}
+  const TIT = { ap: "Lo que añaden tus apuntes", fp: "Ampliación (Flamencópolis y bibliografía)" };
+  const bloque = b => `<div class="bloque${b.tipo ? " bl-" + b.tipo : ""}">${b.tipo ? `<p class="etq">${TIT[b.tipo]}</p>` : ""}${b.sub ? `<h3>${esc(b.sub)}</h3>` : ""}${b.items ? `<div class="lect">${par(b.items)}</div>` : ""}${b.lista ? lista(b.lista) : ""}${b.tabla ? tabla(b.tabla) + (b.f ? `<p class="sub">Fuente${chips(b.f)}</p>` : "") : ""}${b.analisis ? anal(b.analisis) + (b.f ? `<p class="sub">Fuente${chips(b.f)}</p>` : "") : ""}${b.videos ? videos(b.videos) : ""}</div>`;
+  return `<h1>Teoría</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.intro ? `<div class="lect">${par(A.intro)}</div>` : ""}
   <nav class="indice" aria-label="Apartados">${S.map(x => `<a href="#" data-ir="t-${esc(x.id)}">${esc(x.titulo)}</a>`).join("")}</nav>
   ${S.map(x => `<section id="t-${esc(x.id)}"><h2>${esc(x.titulo)}</h2>${x.bloques.map(bloque).join("")}</section>`).join("")}`;
+};
+V.audiciones = () => {
+  const G = A.audiciones || [];
+  const fila = a => `<article class="aud"><h3>${esc(a.palo)}</h3><p>${esc(a.who || "—")}${a.cante ? " · " + esc(a.cante) : ""}${a.ir ? ` · <a href="${h("palo-" + a.ir)}">ficha</a>` : ""}</p>${a.nota ? `<p class="sub">${esc(a.nota)}</p>` : ""}${a.id ? videoHTML({ id: a.id, t: "", who: "" }) : '<p class="noloc">No localizada en YouTube</p>'}</article>`;
+  return `<h1>Audiciones</h1><p class="sub">Las audiciones que se pusieron en clase, en el orden de los apuntes. Son las que con más probabilidad salen en la parte práctica del control.</p>
+  ${G.map(g => `<h2>${esc(g.grupo)}${chips(g.f)}</h2><div class="auds">${g.items.map(fila).join("")}</div>`).join("")}`;
 };
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 V.compas = () => {
@@ -382,14 +393,14 @@ function buscar(q) {
     else if (texto.includes(n)) out.push({ t: p.nombre, s: "Aparece en la ficha", u: h("palo-" + p.id), w: 1 });
     (p.sub || []).forEach(s => { if (norm(s.nombre).includes(n)) out.push({ t: s.nombre, s: "Subestilo de " + p.nombre, u: h("palo-" + p.id), w: 2 }); });
   });
-  (A.glosario || []).forEach(g => { if (norm(g.t).includes(n) || norm(JSON.stringify(g.d)).includes(n)) out.push({ t: g.t, s: "Glosario", u: h("conceptos"), w: norm(g.t).includes(n) ? 2 : 1 }); });
+  (A.glosario || []).forEach(g => { if (norm(g.t).includes(n) || norm(JSON.stringify(g.d)).includes(n)) out.push({ t: g.t, s: A.etiquetaConceptos || "Glosario", u: h("conceptos"), w: norm(g.t).includes(n) ? 2 : 1 }); });
   out.sort((a, b) => b.w - a.w);
   box.innerHTML = out.length ? out.slice(0, 12).map(r => `<a href="${r.u}">${esc(r.t)}<small>${esc(r.s)}</small></a>`).join("") : '<p class="sub" style="padding:10px">Sin resultados.</p>';
   box.hidden = false;
 }
 
 /* ---------- navegación ---------- */
-const SECC = [["inicio", "Inicio"], ["teoria", "Teoría"], ["palos", null], ["historia", "Historia"], ["conceptos", "Conceptos"], ["compas", "Compás"], ["practicar", "Practicar"], ["control", "Control"], ["fuentes", "Fuentes"]];
+const SECC = [["inicio", "Inicio"], ["teoria", "Teoría"], ["palos", null], ["audiciones", "Audiciones"], ["historia", "Historia"], ["conceptos", "Conceptos"], ["compas", "Compás"], ["practicar", "Practicar"], ["control", "Control"], ["fuentes", "Fuentes"]];
 const h = r => "#" + (AS.length > 1 && A !== AS[0] ? A.id + "-" : "") + r;
 function ruta() {
   let r = decodeURIComponent(location.hash.slice(1)) || "inicio";
@@ -403,9 +414,9 @@ function render() {
   const r = ruta();
   $("#selAsig").innerHTML = AS.map(a => `<option value="${esc(a.id)}" ${a === A ? "selected" : ""}>${esc(a.corto)}</option>`).join("");
   document.documentElement.style.setProperty("--asig", A.color || "#7a1f2b");
-  const visibles = SECC.filter(([k]) => (k !== "compas" || A.ritmos) && (k !== "control" || A.control) && (k !== "historia" || A.historia) && (k !== "teoria" || A.secciones) && (k !== "conceptos" || A.glosario || A.posiciones));
+  const visibles = SECC.filter(([k]) => (k !== "compas" || A.ritmos) && (k !== "control" || A.control) && (k !== "historia" || A.historia) && (k !== "teoria" || A.secciones) && (k !== "conceptos" || A.glosario || A.posiciones) && (k !== "audiciones" || A.audiciones));
   const base = r.startsWith("palo-") ? "palos" : r;
-  $("#nav").innerHTML = visibles.map(([k, t]) => `<a href="${h(k)}" ${k === base ? 'aria-current="page"' : ""}>${esc(t || etiqueta())}</a>`).join("");
+  $("#nav").innerHTML = visibles.map(([k, t]) => `<a href="${h(k)}" ${k === base ? 'aria-current="page"' : ""}>${esc(k === "conceptos" ? (A.etiquetaConceptos || t) : (t || etiqueta()))}</a>`).join("");
   const vista = r.startsWith("palo-") ? V.palo(r.slice(5)) : (V[r] || V.inicio)();
   $("#vista").innerHTML = vista;
   document.title = (r.startsWith("palo-") ? (unidades().find(p => p.id === r.slice(5)) || {}).nombre + " · " : "") + A.corto + " · Estudio Máster";
