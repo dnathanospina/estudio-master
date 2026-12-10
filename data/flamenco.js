@@ -3,7 +3,7 @@
   Máster en Interpretación e Investigación Performativa de Música Española (RCSMM), curso 2026-2027
 
   Criterio de redacción (10/12/2026):
-    1.º apuntes de la compañera (clave "apc"), que mandan;
+    1.º apuntes de Marina (clave "apc"), que mandan;
     2.º lo que añaden los apuntes propios (claves "apDDMM" y "apctl");
     3.º lo que falta, tomado de Flamencópolis (claves "fp:…") y de la bibliografía.
   Cada dato lleva su fuente: [texto, [claves de fuente]]. Los textos están redactados
@@ -17,7 +17,7 @@ window.ASIGNATURAS.push({
   curso: "Máster RCSMM · 2026-2027",
   color: "#7a1f2b",
   etiquetaConceptos: "Vocabulario",
-  criterio: "Orden de cada apartado: primero los apuntes de la compañera; después lo que añaden tus apuntes; por último, en gris, la ampliación de Flamencópolis o de la bibliografía.",
+  criterio: "Orden de cada apartado: primero los apuntes de Marina; después lo que añaden tus apuntes; por último, en gris, la ampliación de Flamencópolis o de la bibliografía.",
 
   fuentes: {
     ap1809: { tipo: "apuntes", txt: "Tus apuntes de clase, 18/09/2026 (introducción, ¿cuándo nace el flamenco?)." },
@@ -28,7 +28,7 @@ window.ASIGNATURAS.push({
     ap1411: { tipo: "apuntes", txt: "Tus apuntes de clase, 14/11/2026 (seguiriya)." },
     ap2011: { tipo: "apuntes", txt: "Tus apuntes de clase, 20/11/2026 (alegrías)." },
     ap2911: { tipo: "apuntes", txt: "Tus apuntes de clase, 29/11/2026 (fandango)." },
-    apc: { tipo: "apuntes", corto: "Apuntes compañera", txt: "Apuntes de clase de una compañera, «Flamenco en la música clásica — Apuntes» (sesiones del 18/09 al 20/11/2026), documento compartido el 8/12/2026. Fuente prioritaria de la app." },
+    apc: { tipo: "apuntes", corto: "Ap. Marina", txt: "Apuntes de clase de Marina (compañera), «Flamenco en la música clásica — Apuntes» (sesiones del 18/09 al 20/11/2026), documento compartido el 8/12/2026. Fuente prioritaria de la app." },
     apctl:  { tipo: "apuntes", txt: "Tus apuntes de clase: indicaciones del profesor para el control." },
     lf21: { tipo: "biblio", corto: "Fernández Marín 2021", txt: "FERNÁNDEZ MARÍN, Lola. La terminología musical del flamenco: el sistema modal y los modos en la música flamenca. Revista de Flamencología. Jerez de la Frontera: Cátedra de Flamencología, n.º 30, pp. 9-38. [Año 2021 según los apuntes de clase.]", url: "https://ia903103.us.archive.org/25/items/revista_de_flamencologia-30/RDF_30-05-LA_TERMINOLOGIA_MUSICAL_DEL_FLAMENCO-LOLA_FERNANDEZ_MARIN.pdf" },
     lf15: { tipo: "biblio", corto: "Fernández Marín 2015", txt: "FERNÁNDEZ MARÍN, María Dolores. Estructuras de la música popular andaluza, preflamenca y flamenca en «Iberia» de Isaac Albéniz [tesis doctoral]. Directora: Victoria Eli Rodríguez. Madrid: Universidad Complutense de Madrid, 2015 (defensa 14/12/2015; depósito 2017).", url: "https://hdl.handle.net/20.500.14352/21985" },
@@ -85,7 +85,7 @@ window.ASIGNATURAS.push({
   },
   fpBase: "https://expoflamenco.com/flamencopolis/index.php?",
   fpCita: "NÚÑEZ, Faustino. {t}. En: Flamencópolis [en línea]. ExpoFlamenco [consulta: 8 diciembre 2026]. Disponible en: {u}",
-  /* ---------- TEORÍA (estructura de los apuntes de la compañera) ---------- */
+  /* ---------- TEORÍA (estructura de los apuntes de Marina) ---------- */
   secciones: [
     { id: "que-es", titulo: "Qué es el flamenco", bloques: [
       { items: [
@@ -255,7 +255,7 @@ window.ASIGNATURAS.push({
     ]
   },
 
-  /* ---------- AUDICIONES (tabla de los apuntes de la compañera) ---------- */
+  /* ---------- AUDICIONES (tabla de los apuntes de Marina) ---------- */
   audiciones: [
     { grupo: "Audiciones citadas en clase", f: ["apc"], items: [
       { palo: "Toná chica", who: "Rafael Romero", cante: "«No te rebeles serrana»", id: "Kj5RjxfdbCk", ir: "tonas" },
