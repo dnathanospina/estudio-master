@@ -227,7 +227,7 @@ V.teoria = () => {
   const lista = l => `<ul class="lect">${l.map(([t, f]) => `<li>${esc(t)}${chips(f)}</li>`).join("")}</ul>`;
   const tabla = t => `<div class="scroll"><table class="stack"><thead><tr>${t.cab.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.filas.map(r => `<tr>${r.map((c, i) => i === 0 ? `<td><b>${esc(c)}</b></td>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const anal = l => l.map(a => `<div class="analisis"><p><b>${esc(a.t)}</b> — ${esc(a.d)}</p><pre>Música: ${esc(a.m)}${a.x ? "\nTexto:  " + esc(a.x).replace(/\n/g, "\n        ") : ""}</pre></div>`).join("");
-  const TIT = { ap: "Lo que añaden tus apuntes", fp: "Ampliación (Flamencópolis y bibliografía)" };
+  const TIT = { ap: "Lo que añade Ap. N.", fp: "Ampliación (Flamencópolis y bibliografía)" };
   const bloque = b => `<div class="bloque${b.tipo ? " bl-" + b.tipo : ""}">${b.tipo ? `<p class="etq">${TIT[b.tipo]}</p>` : ""}${b.sub ? `<h3>${esc(b.sub)}</h3>` : ""}${b.items ? `<div class="lect">${par(b.items)}</div>` : ""}${b.lista ? lista(b.lista) : ""}${b.tabla ? tabla(b.tabla) + (b.f ? `<p class="sub">Fuente${chips(b.f)}</p>` : "") : ""}${b.analisis ? anal(b.analisis) + (b.f ? `<p class="sub">Fuente${chips(b.f)}</p>` : "") : ""}${b.videos ? videos(b.videos) : ""}</div>`;
   return `<h1>Teoría</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.intro ? `<div class="lect">${par(A.intro)}</div>` : ""}
   <nav class="indice" aria-label="Apartados">${S.map(x => `<a href="#" data-ir="t-${esc(x.id)}">${esc(x.titulo)}</a>`).join("")}</nav>
