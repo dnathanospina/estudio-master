@@ -196,6 +196,14 @@ V.tabla = () => {
   <div class="hoja${conF ? "" : " sinF"}"><table><thead><tr><th>Palo</th>${T.columnas.map(([, t]) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>
   ${filas.map(p => `<tr><th rowspan="2"><a href="${h("palo-" + p.id)}">${esc(p.nombre)}</a></th>${T.columnas.map(([k]) => { const c = T.filas[p.id][k]; return c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>"; }).join("")}</tr>
   <tr class="filaR"><td colspan="${T.columnas.length}">${miniRitmos(p)}</td></tr>`).join("")}
+  </tbody></table></div>${tablaPalmasHTML()}`;
+};
+const tablaPalmasHTML = () => {
+  const P = A.tablaPalmas; if (!P) return "";
+  const celda = c => c ? `<td${esAmp(c[1]) ? ' class="amp"' : ""}>${esc(c[0])}${chips(c[1])}</td>` : "<td>—</td>";
+  return `<h2 id="palmas">Tabla de palmas</h2>
+  <div class="hoja hojaP${store.get("tabla-fuentes", false) ? "" : " sinF"}"><table><thead><tr><th>Palo</th>${P.columnas.map(([, t]) => `<th>${esc(t)}</th>`).join("")}<th>Ritmo</th></tr></thead><tbody>
+  ${P.filas.map(f => `<tr><th><a href="${h("palo-" + f.id)}">${esc(f.nombre)}</a></th>${P.columnas.map(([k]) => celda(f[k])).join("")}<td class="celR">${miniRitmos({ ritmo: f.ritmo })}</td></tr>`).join("")}
   </tbody></table></div>`;
 };
 V.palos = () => `<h1>${esc(etiqueta())}</h1>${A.criterio ? `<p class="sub criterio">${esc(A.criterio)}</p>` : ""}${A.familiasTexto ? `<div class="lect">${par(A.familiasTexto)}</div>` : ""}${A.tablaPalos ? `<p><a class="b sec" href="${h("tabla")}">Ver todos los palos en una tabla</a></p>` : ""}<div class="rej">${unidades().map(ficha).join("")}</div>`;
@@ -440,7 +448,7 @@ function render() {
   document.title = (r.startsWith("palo-") ? (unidades().find(p => p.id === r.slice(5)) || {}).nombre + " · " : "") + A.corto + " · Estudio Máster";
   window.scrollTo(0, 0);
   if (r === "practicar") pintarPractica();
-  const vf = $("#verFuentes"); if (vf) vf.addEventListener("change", () => { store.set("tabla-fuentes", vf.checked); $(".hoja").classList.toggle("sinF", !vf.checked); });
+  const vf = $("#verFuentes"); if (vf) vf.addEventListener("change", () => { store.set("tabla-fuentes", vf.checked); document.querySelectorAll(".hoja").forEach(x => x.classList.toggle("sinF", !vf.checked)); });
 }
 window.addEventListener("hashchange", render);
 $("#selAsig").addEventListener("change", e => { A = AS.find(a => a.id === e.target.value) || AS[0]; store.set("asig", A.id); location.hash = h("inicio").slice(1); render(); });

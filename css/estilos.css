@@ -226,3 +226,8 @@ main.ancho{max-width:none}
 .miniR figcaption{font-size:12px;font-weight:700;color:var(--mute)}
 .miniR svg.nota{min-width:0!important;width:auto!important;height:80px!important;max-width:none!important}
 .sinR{margin:2px 0;font-size:13px;color:var(--mute);font-style:italic}
+.hojaP table{min-width:1150px}
+.hojaP td{min-width:130px}
+.hojaP td.celR{min-width:520px;width:48%}
+.hojaP .miniR{flex-direction:column;gap:4px}
+@media print{.hoja.hojaP{break-before:page}}

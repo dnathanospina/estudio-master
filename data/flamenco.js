@@ -424,6 +424,43 @@ window.ASIGNATURAS.push({
     }
   },
 
+  /* ---------- TABLA DE PALMAS ---------- */
+  tablaPalmas: {
+    columnas: [["compas", "Compás"], ["acentos", "Ciclo y acentos"], ["palmas", "Cómo se marcan las palmas"]],
+    filas: [
+      { id: "tonas", nombre: "Tonás", ritmo: null,
+        compas: ["Libre (a palo seco).", ["apc"]], acentos: ["Sin compás.", ["apc"]], palmas: ["Sin palmas.", ["fp:palo:tonas"]] },
+      { id: "solea", nombre: "Soleá", ritmo: "solea",
+        compas: ["6/8 + 3/4: ciclo de 12 tiempos (3+3+2+2+2).", ["apc", "fp:pagina:compas"]],
+        acentos: ["3, 6, 8, 10 y 12. Acéfalo: se cuenta desde el 12 y cierra en el 10.", ["apc", "ap1610"]],
+        palmas: ["Se marcan los acentos del ciclo; a veces el 7 en lugar del 6, y en el 12 suele haber un golpe en la caja de la guitarra.", ["apc"]] },
+      { id: "alegrias", nombre: "Alegrías", ritmo: "alegrias",
+        compas: ["Compás de soleá, más ágil.", ["apc"]],
+        acentos: ["3, 6, 8, 10 y 12; marca el 7 y el 8.", ["ap2011", "apc"]],
+        palmas: ["Como en la soleá, más ligeras.", ["ap2011", "fp:pagina:compas"]] },
+      { id: "bulerias", nombre: "Bulerías", ritmo: "bulerias",
+        compas: ["Compás de soleá rápido (6/8 + 3/4); se siente en 6.", ["apc", "ap1610"]],
+        acentos: ["Los de la soleá; acentuar el 7 y el 8 se generaliza desde «Soniquete».", ["apc", "ap1610"]],
+        palmas: ["A esta velocidad se marca a dos o a tres; las de Jerez tienen un repique característico.", ["fp:pagina:compas", "fp:palo:bulerias"]] },
+      { id: "seguiriya", nombre: "Seguiriya", ritmo: "seguiriya",
+        compas: ["3/4 + 6/8: ciclo de 12 tiempos (2+2+3+3+2).", ["apc", "fp:pagina:compas"]],
+        acentos: ["1, 3, 5, 8 y 11, contando desde el 1.", ["ap1411"]],
+        palmas: ["La soleá invertida: primero el 3/4 y después el 6/8.", ["fp:pagina:compas"]] },
+      { id: "tangos", nombre: "Tangos", ritmo: "tangos",
+        compas: ["Binario: 2/4 o 4/4 (sentido también en 8/8).", ["apc", "ap1311"]],
+        acentos: ["Primer tiempo en silencio; cierre 3+3+2.", ["ap1311"]],
+        palmas: ["Callan el 1 y marcan el 2, el 3 y el 4.", ["ap1311", "fp:pagina:compas"]] },
+      { id: "rumba", nombre: "Rumba", ritmo: "rumba",
+        compas: ["Binario, más rápido que el tango, con tumbao.", ["apc"]],
+        acentos: ["Graves en el 1 y el 3 (célula de habanera).", ["fp:palo:rumbas"]],
+        palmas: ["Acentúan el 2 y el 4.", ["fp:palo:rumbas"]] },
+      { id: "fandangos", nombre: "Fandangos", ritmo: "fandango",
+        compas: ["3/4 con ritmo abandolao; la copla flamenca, libre.", ["apc"]],
+        acentos: ["Se marca a tres y se estructura en seis (ciclo de dos compases).", ["apc", "fp:palo:fandangos-de-huelva"]],
+        palmas: ["En Huelva, palilleo con los nudillos, sin guitarra.", ["fp:palo:fandangos-de-huelva"]] }
+    ]
+  },
+
   /* ---------- FAMILIAS Y PALOS ---------- */
   familiasTexto: [
     ["Palos principales según los apuntes: fandangos, soleá, seguiriya, tangos, bulerías, alegrías o cantiñas, cantes de ida y vuelta, cantes de Levante o mineros, cantes aflamencados y tonás. Aquí están las fichas de los que se han visto en clase.", ["apc", "ap2309"]]
